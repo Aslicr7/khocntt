@@ -1,0 +1,27 @@
+[Unit]
+Description=Kho vat tu CNTT
+After=network.target
+
+[Service]
+Type=simple
+User=khocntt
+Group=khocntt
+WorkingDirectory=/var/www/khocntt
+StateDirectory=khocntt
+StateDirectoryMode=0700
+Environment=NODE_ENV=production
+Environment=DATA_DIR=/var/lib/khocntt
+Environment=PORT=9368
+Environment=ORIGIN=https://khocntt.nguycr.io.vn
+EnvironmentFile=-/etc/khocntt.env
+ExecStart=/usr/bin/node /var/www/khocntt/server.mjs
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

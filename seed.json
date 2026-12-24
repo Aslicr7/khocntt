@@ -1,0 +1,1507 @@
+{
+  "categories": [
+    {
+      "id": "my1z277m9nwfvuxb",
+      "name": "Bộ vi xử lý",
+      "code": "CPU",
+      "nextUnit": 1,
+      "attrs": [
+        {
+          "id": "my1z277m071t1s12",
+          "name": "Hãng sản xuất",
+          "values": [
+            {
+              "id": "my1z277mlibstvb1",
+              "name": "Intel"
+            },
+            {
+              "id": "my1z277me4bufqvw",
+              "name": "AMD"
+            }
+          ]
+        },
+        {
+          "id": "my1z277meopoya1d",
+          "name": "Dòng CPU",
+          "values": [
+            {
+              "id": "my1z277melk2wnh9",
+              "name": "Intel Pentium"
+            },
+            {
+              "id": "my1z277m4svbboew",
+              "name": "Intel Core i3"
+            },
+            {
+              "id": "my1z277m8z80rc6x",
+              "name": "Intel Core i5"
+            },
+            {
+              "id": "my1z277mo2ribe94",
+              "name": "Intel Core i7"
+            },
+            {
+              "id": "my1z277m7c1m35al",
+              "name": "Intel Core i9"
+            },
+            {
+              "id": "my1z277m9tweodh8",
+              "name": "AMD Athlon"
+            },
+            {
+              "id": "my1z277mqcdsu4z4",
+              "name": "AMD Ryzen 3"
+            },
+            {
+              "id": "my1z277mf6u51iky",
+              "name": "AMD Ryzen 5"
+            },
+            {
+              "id": "my1z277m955ogfvd",
+              "name": "AMD Ryzen 7"
+            },
+            {
+              "id": "my1z277mek334nhq",
+              "name": "AMD Ryzen 9"
+            },
+            {
+              "id": "my1z277myfwtktsk",
+              "name": "AMD Ryzen Threadripper"
+            },
+            {
+              "id": "my1z277moeuevqkm",
+              "name": "Intel Core Ultra 9"
+            },
+            {
+              "id": "my1z277m8ntqomfd",
+              "name": "Intel Core Ultra 7"
+            },
+            {
+              "id": "my1z277mdd4u1s18",
+              "name": "Intel Core Ultra 5"
+            }
+          ]
+        },
+        {
+          "id": "my1z277m34ds5wyb",
+          "name": "Số nhân CPU",
+          "values": [
+            {
+              "id": "my1z277muu1lhx6c",
+              "name": "2 nhân"
+            },
+            {
+              "id": "my1z277mnlojvyd3",
+              "name": "4 nhân"
+            },
+            {
+              "id": "my1z277m4ec1bih2",
+              "name": "6 nhân"
+            },
+            {
+              "id": "my1z277mh2v2bazh",
+              "name": "8 nhân"
+            },
+            {
+              "id": "my1z277mb9e10feb",
+              "name": "10 nhân"
+            },
+            {
+              "id": "my1z277m8nncyn88",
+              "name": "12 nhân"
+            },
+            {
+              "id": "my1z277mz9vy5csg",
+              "name": "16 nhân"
+            },
+            {
+              "id": "my1z277mx9skhe2c",
+              "name": "24 nhân"
+            },
+            {
+              "id": "my1z277mpiin5ft8",
+              "name": "32 nhân"
+            },
+            {
+              "id": "my1z277mwv4xrgpc",
+              "name": "64 nhân"
+            }
+          ]
+        },
+        {
+          "id": "my1z277mp99a9wgk",
+          "name": "Số luồng CPU",
+          "values": [
+            {
+              "id": "my1z277mj2pfjulk",
+              "name": "4 luồng"
+            },
+            {
+              "id": "my1z277me3bw1hwx",
+              "name": "8 luồng"
+            },
+            {
+              "id": "my1z277ml4lrothn",
+              "name": "10 luồng"
+            },
+            {
+              "id": "my1z277mkshwdjcb",
+              "name": "12 luồng"
+            },
+            {
+              "id": "my1z277moml09zzi",
+              "name": "14 luồng"
+            },
+            {
+              "id": "my1z277m986rv7fs",
+              "name": "16 luồng"
+            },
+            {
+              "id": "my1z277m6rgsnm35",
+              "name": "18 luồng"
+            },
+            {
+              "id": "my1z277m3be9sz88",
+              "name": "20 luồng"
+            },
+            {
+              "id": "my1z277msu3qepy7",
+              "name": "24 luồng"
+            },
+            {
+              "id": "my1z277mmbuiuzez",
+              "name": "32 luồng"
+            },
+            {
+              "id": "my1z277ml7bcwwdz",
+              "name": "48 luồng"
+            },
+            {
+              "id": "my1z277m9wgcwfe5",
+              "name": "64 luồng"
+            },
+            {
+              "id": "my1z277mas0v3vgs",
+              "name": "128 luồng"
+            }
+          ]
+        },
+        {
+          "id": "my1z277mb4g0zvpt",
+          "name": "Đồ họa tích hợp",
+          "values": [
+            {
+              "id": "my1z277m4jtpancf",
+              "name": "Không tích hợp GPU"
+            },
+            {
+              "id": "my1z277mlszwfyy2",
+              "name": "Intel Graphics"
+            },
+            {
+              "id": "my1z277meie5khlh",
+              "name": "AMD Radeon Graphics"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "my1z277mo94tqwup",
+      "name": "Bo mạch chủ",
+      "code": "BMC",
+      "nextUnit": 1,
+      "attrs": [
+        {
+          "id": "my1z277m8iwhsv9u",
+          "name": "Hãng sản xuất",
+          "values": [
+            {
+              "id": "my1z277m1iqzqzrz",
+              "name": "GreatWall"
+            },
+            {
+              "id": "my1z277myh2kv1le",
+              "name": "GIGABYTE"
+            },
+            {
+              "id": "my1z277mtugj79ke",
+              "name": "MSI"
+            },
+            {
+              "id": "my1z277mdnnyxjsm",
+              "name": "ASROCK"
+            },
+            {
+              "id": "my1z277m2sgiz2rg",
+              "name": "COLORFUL"
+            },
+            {
+              "id": "my1z277m0obt94ba",
+              "name": "HUANANZHI"
+            },
+            {
+              "id": "my1z277mdfb0bglh",
+              "name": "VSP"
+            },
+            {
+              "id": "my1z277m6443fna5",
+              "name": "ASUS"
+            }
+          ]
+        },
+        {
+          "id": "my1z277m32c6reqy",
+          "name": "Chipset",
+          "values": [
+            {
+              "id": "my1z277mwax4fzzv",
+              "name": "Intel H510 (LGA 1200)"
+            },
+            {
+              "id": "my1z277mx815w9u0",
+              "name": "Intel H610 (LGA 1700)"
+            },
+            {
+              "id": "my1z277m62cr027l",
+              "name": "Intel Z490 (LGA 1200)"
+            },
+            {
+              "id": "my1z277mkpu9a5hg",
+              "name": "Intel Z590 (LGA 1200)"
+            },
+            {
+              "id": "my1z277mm2b83hbg",
+              "name": "Intel X99 (LGA 2011-v3)"
+            },
+            {
+              "id": "my1z277muns1zy4j",
+              "name": "Intel C422 (LGA 2066)"
+            },
+            {
+              "id": "my1z277mzedpte1v",
+              "name": "Intel C621 (Dual LGA 3647)"
+            },
+            {
+              "id": "my1z277msb8p8ihp",
+              "name": "Intel C622 (LGA 3647)"
+            },
+            {
+              "id": "my1z277mw0ntfwf2",
+              "name": "AMD B450 (AM4)"
+            },
+            {
+              "id": "my1z277mgqtt8so9",
+              "name": "AMD B550 (AM4)"
+            },
+            {
+              "id": "my1z277m5tdxm5h4",
+              "name": "AMD X399 (TR4)"
+            },
+            {
+              "id": "my1z277mhcs5hnv1",
+              "name": "AMD TRX40 (TRX4)"
+            },
+            {
+              "id": "my1z277m46ysxnjx",
+              "name": "AMD B650 (AM5)"
+            },
+            {
+              "id": "my1z277mf8d6yyxj",
+              "name": "Intel Z790 (LGA 1700)"
+            },
+            {
+              "id": "my1z277m7wtdzccv",
+              "name": "AMD A620 (AM5)"
+            },
+            {
+              "id": "my1z277mjc9sxmny",
+              "name": "AMD A520 (AM4)"
+            },
+            {
+              "id": "my1z277m5iyz5rct",
+              "name": "Intel B760 (LGA 1700)"
+            },
+            {
+              "id": "my1z277m6qq2wc1k",
+              "name": "Intel W680"
+            },
+            {
+              "id": "my1z277mb9ak3j01",
+              "name": "Intel W790"
+            },
+            {
+              "id": "my1z277m69jcqmxb",
+              "name": "AMD WRX80"
+            },
+            {
+              "id": "my1z277ml8xei12v",
+              "name": "AMD TRX50"
+            },
+            {
+              "id": "my1z277m7qn27fwu",
+              "name": "AMD X870 (AM5)"
+            },
+            {
+              "id": "my1z277mrxaqybt0",
+              "name": "Intel Z890 (LGA 1851)"
+            },
+            {
+              "id": "my1z277mw3mt1f2i",
+              "name": "Intel B860 (LGA 1851)"
+            },
+            {
+              "id": "my1z277mk3vy27ec",
+              "name": "AMD B850 (AM5)"
+            },
+            {
+              "id": "my1z277mfnrlvmqu",
+              "name": "AMD B840 (AM5)"
+            },
+            {
+              "id": "my1z277meuxgmls9",
+              "name": "Intel H810 (LGA 1851)"
+            }
+          ]
+        },
+        {
+          "id": "my1z277m3c5c1cmi",
+          "name": "Số khe cắm RAM",
+          "values": [
+            {
+              "id": "my1z277mq7j14wdr",
+              "name": "2 khe"
+            },
+            {
+              "id": "my1z277mxycqmdso",
+              "name": "4 khe"
+            },
+            {
+              "id": "my1z277mcartfoku",
+              "name": "8 khe"
+            },
+            {
+              "id": "my1z277mewkw3hxi",
+              "name": "12 khe"
+            },
+            {
+              "id": "my1z277mtk9xv8cu",
+              "name": "16 khe"
+            }
+          ]
+        },
+        {
+          "id": "my1z277mikex38vz",
+          "name": "Loại RAM",
+          "values": [
+            {
+              "id": "my1z277mmtjovaw1",
+              "name": "DDR4"
+            },
+            {
+              "id": "my1z277md82ulbql",
+              "name": "DDR5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "my1z277mwou8mwkq",
+      "name": "RAM",
+      "code": "RAM",
+      "nextUnit": 1,
+      "attrs": [
+        {
+          "id": "my1z277m7t9xnf5x",
+          "name": "Hãng sản xuất",
+          "values": [
+            {
+              "id": "my1z277mliin6uln",
+              "name": "Kingston"
+            },
+            {
+              "id": "my1z277mc9ndyrql",
+              "name": "Samsung"
+            },
+            {
+              "id": "my1z277mjpgswfcb",
+              "name": "Corsair"
+            },
+            {
+              "id": "my1z277mp1hz898e",
+              "name": "Crucial"
+            },
+            {
+              "id": "my1z277m5fvdj33h",
+              "name": "ADATA"
+            },
+            {
+              "id": "my1z277m39kfydtg",
+              "name": "G.Skill"
+            },
+            {
+              "id": "my1z277msuzlilvw",
+              "name": "SK hynix"
+            }
+          ]
+        },
+        {
+          "id": "my1z277mur3097q2",
+          "name": "Loại RAM",
+          "values": [
+            {
+              "id": "my1z277m8xvhq3av",
+              "name": "DDR3"
+            },
+            {
+              "id": "my1z277mqcgg25sr",
+              "name": "DDR4"
+            },
+            {
+              "id": "my1z277mtgw3egt5",
+              "name": "DDR5"
+            }
+          ]
+        },
+        {
+          "id": "my1z277m8hhy0ucj",
+          "name": "Dung lượng",
+          "values": [
+            {
+              "id": "my1z277mmz69d53u",
+              "name": "4 GB"
+            },
+            {
+              "id": "my1z277meulb7yeb",
+              "name": "8 GB"
+            },
+            {
+              "id": "my1z277mb7ohkp51",
+              "name": "16 GB"
+            },
+            {
+              "id": "my1z277mm7vac67g",
+              "name": "32 GB"
+            },
+            {
+              "id": "my1z277mzyrp8iyz",
+              "name": "48 GB"
+            },
+            {
+              "id": "my1z277mbyczpp72",
+              "name": "64 GB"
+            },
+            {
+              "id": "my1z277mpblvjos9",
+              "name": "96 GB"
+            },
+            {
+              "id": "my1z277mo7s4yusg",
+              "name": "128 GB"
+            }
+          ]
+        },
+        {
+          "id": "my1z277mjdz2yob2",
+          "name": "BUS RAM",
+          "values": [
+            {
+              "id": "my1z277m0gbq3dw8",
+              "name": "1600 MHz"
+            },
+            {
+              "id": "my1z277mkeformn1",
+              "name": "2133 MHz"
+            },
+            {
+              "id": "my1z277mrg2ecjgj",
+              "name": "2400 MHz"
+            },
+            {
+              "id": "my1z277mez71lo5j",
+              "name": "2666 MHz"
+            },
+            {
+              "id": "my1z277mpt15te31",
+              "name": "3200 MHz"
+            },
+            {
+              "id": "my1z277m158xgk3s",
+              "name": "4800 MHz"
+            },
+            {
+              "id": "my1z277mz5zckqqk",
+              "name": "5200 MHz"
+            },
+            {
+              "id": "my1z277mghm5t6jc",
+              "name": "5600 MHz"
+            },
+            {
+              "id": "my1z277m0la50lwh",
+              "name": "6000 MHz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "my1z277mzp9v8bzl",
+      "name": "HDD",
+      "code": "HDD",
+      "nextUnit": 1,
+      "attrs": [
+        {
+          "id": "my1z277mon6crx3o",
+          "name": "Hãng sản xuất",
+          "values": [
+            {
+              "id": "my1z277mkx3lwtd6",
+              "name": "Seagate"
+            },
+            {
+              "id": "my1z277mda74oasm",
+              "name": "WD"
+            },
+            {
+              "id": "my1z277mico3rxkj",
+              "name": "Toshiba"
+            }
+          ]
+        },
+        {
+          "id": "my1z277mw5tr9sgt",
+          "name": "Dung lượng",
+          "values": [
+            {
+              "id": "my1z277mw9qbfrfy",
+              "name": "320 GB"
+            },
+            {
+              "id": "my1z277mdbyen0ce",
+              "name": "500 GB"
+            },
+            {
+              "id": "my1z277mdsfltk32",
+              "name": "1 TB"
+            },
+            {
+              "id": "my1z277mu494gtzu",
+              "name": "2 TB"
+            },
+            {
+              "id": "my1z277mrq3f15gv",
+              "name": "4 TB"
+            },
+            {
+              "id": "my1z277m6vr5z7kj",
+              "name": "6 TB"
+            },
+            {
+              "id": "my1z277m9dn1a49x",
+              "name": "8 TB"
+            }
+          ]
+        },
+        {
+          "id": "my1z277mftc00g46",
+          "name": "Chuẩn kết nối",
+          "values": [
+            {
+              "id": "my1z277mtmkrmcua",
+              "name": "SATA 2.5 inch"
+            },
+            {
+              "id": "my1z277me43g948b",
+              "name": "SATA 3.5 inch"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "my1z277mlt1e5dd1",
+      "name": "SSD",
+      "code": "SSD",
+      "nextUnit": 1,
+      "attrs": [
+        {
+          "id": "my1z277m1xt718a9",
+          "name": "Hãng sản xuất",
+          "values": [
+            {
+              "id": "my1z277mk1zhysmc",
+              "name": "Kingston"
+            },
+            {
+              "id": "my1z277mkgrjyrhr",
+              "name": "Samsung"
+            },
+            {
+              "id": "my1z277m3mlsbbsg",
+              "name": "WD"
+            },
+            {
+              "id": "my1z277m1zt7o9d2",
+              "name": "Crucial"
+            },
+            {
+              "id": "my1z277mx6cclo9q",
+              "name": "ADATA"
+            },
+            {
+              "id": "my1z277msf1kul44",
+              "name": "Lexar"
+            }
+          ]
+        },
+        {
+          "id": "my1z277mk32noa04",
+          "name": "Dung lượng",
+          "values": [
+            {
+              "id": "my1z277mohmia31e",
+              "name": "120 GB"
+            },
+            {
+              "id": "my1z277mywjs3pz9",
+              "name": "128 GB"
+            },
+            {
+              "id": "my1z277mdh3k3946",
+              "name": "240 GB"
+            },
+            {
+              "id": "my1z277mqh80dgqw",
+              "name": "256 GB"
+            },
+            {
+              "id": "my1z277m0mfacyja",
+              "name": "480 GB"
+            },
+            {
+              "id": "my1z277m9twhwoo6",
+              "name": "500 GB"
+            },
+            {
+              "id": "my1z277m3zf3wwg2",
+              "name": "512 GB"
+            },
+            {
+              "id": "my1z277mgybuk7j5",
+              "name": "1 TB"
+            },
+            {
+              "id": "my1z277moi7ubk7e",
+              "name": "2 TB"
+            },
+            {
+              "id": "my1z277mtj1xau6i",
+              "name": "4 TB"
+            }
+          ]
+        },
+        {
+          "id": "my1z277mqjhwmoit",
+          "name": "Chuẩn kết nối",
+          "values": [
+            {
+              "id": "my1z277mcy5rmz27",
+              "name": "SATA 2.5 inch"
+            },
+            {
+              "id": "my1z277mg3za35dk",
+              "name": "M.2 SATA"
+            },
+            {
+              "id": "my1z277m4xbqev4y",
+              "name": "M.2 NVMe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "my1z277mfqef67qf",
+      "name": "VGA",
+      "code": "VGA",
+      "nextUnit": 1,
+      "attrs": [
+        {
+          "id": "my1z277mee1cnvyp",
+          "name": "Hãng sản xuất",
+          "values": [
+            {
+              "id": "my1z277mxcvf4mcy",
+              "name": "ARKTEK"
+            },
+            {
+              "id": "my1z277m3k2jio6h",
+              "name": "SIMORCHIP"
+            },
+            {
+              "id": "my1z277mdbn8n7uy",
+              "name": "GIGABYTE"
+            },
+            {
+              "id": "my1z277miv77yhv9",
+              "name": "MSI"
+            },
+            {
+              "id": "my1z277m6r9id8ra",
+              "name": "LEADTEK"
+            },
+            {
+              "id": "my1z277mk0nz28d0",
+              "name": "COLORFUL"
+            },
+            {
+              "id": "my1z277myt1a1zoa",
+              "name": "SAPPHIRE"
+            },
+            {
+              "id": "my1z277mmle8xlxn",
+              "name": "INNO3D"
+            },
+            {
+              "id": "my1z277m42o08v96",
+              "name": "ASROCK"
+            },
+            {
+              "id": "my1z277moi32zfag",
+              "name": "NVIDIA"
+            },
+            {
+              "id": "my1z277m42uakvao",
+              "name": "PALIT"
+            },
+            {
+              "id": "my1z277m6xpw4g6f",
+              "name": "GAINWARD"
+            },
+            {
+              "id": "my1z277m186ilxwk",
+              "name": "ASUS"
+            }
+          ]
+        },
+        {
+          "id": "my1z277m7a3jq3ed",
+          "name": "Card đồ họa",
+          "values": [
+            {
+              "id": "my1z277moyof4rdf",
+              "name": "NVIDIA RTX 5090"
+            },
+            {
+              "id": "my1z277mz6l23i2w",
+              "name": "NVIDIA RTX 5080"
+            },
+            {
+              "id": "my1z277mur0390hd",
+              "name": "NVIDIA RTX 5070"
+            },
+            {
+              "id": "my1z277micyva6zr",
+              "name": "NVIDIA RTX 5070 Ti"
+            },
+            {
+              "id": "my1z277mn9ji2147",
+              "name": "NVIDIA GT 1030"
+            },
+            {
+              "id": "my1z277mmi8n21xh",
+              "name": "NVIDIA GTX 1660"
+            },
+            {
+              "id": "my1z277mi44hj7gl",
+              "name": "NVIDIA GTX 1660 Super"
+            },
+            {
+              "id": "my1z277mwvbt27ml",
+              "name": "NVIDIA GTX 1660 Ti"
+            },
+            {
+              "id": "my1z277m6tp0eqdl",
+              "name": "NVIDIA RTX 3070"
+            },
+            {
+              "id": "my1z277m7uz8tpag",
+              "name": "NVIDIA RTX 3060 Ti"
+            },
+            {
+              "id": "my1z277mzq0928b5",
+              "name": "NVIDIA RTX 3060"
+            },
+            {
+              "id": "my1z277m2iz1rmu2",
+              "name": "NVIDIA RTX 3080 Ti"
+            },
+            {
+              "id": "my1z277m7lczy75b",
+              "name": "NVIDIA RTX 3070 Ti"
+            },
+            {
+              "id": "my1z277m3p43mi2b",
+              "name": "NVIDIA RTX 3050"
+            },
+            {
+              "id": "my1z277mmc09s1wm",
+              "name": "NVIDIA RTX 4060 Ti"
+            },
+            {
+              "id": "my1z277micxnpmye",
+              "name": "NVIDIA RTX 4060"
+            },
+            {
+              "id": "my1z277n1xl0bqud",
+              "name": "NVIDIA Quadro"
+            },
+            {
+              "id": "my1z277nycyhzrlm",
+              "name": "AMD RX 6600"
+            },
+            {
+              "id": "my1z277nbe3n6sdu",
+              "name": "NVIDIA GT 730"
+            },
+            {
+              "id": "my1z277nf8xfji6x",
+              "name": "AMD RX 6500 XT"
+            },
+            {
+              "id": "my1z277nqb5260tz",
+              "name": "AMD RX 7600"
+            },
+            {
+              "id": "my1z277npqyr1oof",
+              "name": "AMD RX 9070 XT"
+            },
+            {
+              "id": "my1z277ndgjhxm0c",
+              "name": "AMD RX 550"
+            },
+            {
+              "id": "my1z277ngbrio9yv",
+              "name": "NVIDIA RTX A1000"
+            },
+            {
+              "id": "my1z277nqf3rdaj0",
+              "name": "NVIDIA RTX A400"
+            },
+            {
+              "id": "my1z277n486u0v8g",
+              "name": "NVIDIA RTX A2000"
+            },
+            {
+              "id": "my1z277n7x6ez53y",
+              "name": "AMD RX 9070"
+            },
+            {
+              "id": "my1z277nux3hudfv",
+              "name": "NVIDIA RTX 5060 Ti"
+            },
+            {
+              "id": "my1z277n7kux0gu7",
+              "name": "NVIDIA RTX 5060"
+            },
+            {
+              "id": "my1z277nlwuwdzsn",
+              "name": "AMD RX 9060 XT"
+            },
+            {
+              "id": "my1z277nt3tf3lc0",
+              "name": "NVIDIA RTX 5050"
+            }
+          ]
+        },
+        {
+          "id": "my1z277npvpbhd8f",
+          "name": "Kích thước bộ nhớ",
+          "values": [
+            {
+              "id": "my1z277ncko4bfu5",
+              "name": "2 GB"
+            },
+            {
+              "id": "my1z277nlh1b9itz",
+              "name": "4 GB"
+            },
+            {
+              "id": "my1z277njblsucvu",
+              "name": "6 GB"
+            },
+            {
+              "id": "my1z277nl7kt8z39",
+              "name": "8 GB"
+            },
+            {
+              "id": "my1z277nbqhgf1x1",
+              "name": "12 GB"
+            },
+            {
+              "id": "my1z277nf9whqnlu",
+              "name": "16 GB"
+            },
+            {
+              "id": "my1z277najbcchs3",
+              "name": "20 GB"
+            },
+            {
+              "id": "my1z277nunsf1cmw",
+              "name": "24 GB"
+            },
+            {
+              "id": "my1z277nsmvt55hw",
+              "name": "32 GB"
+            },
+            {
+              "id": "my1z277ne4mk5z9b",
+              "name": "48 GB"
+            },
+            {
+              "id": "my1z277nuysrmgrx",
+              "name": "96 GB"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "my1z277ns32r7w6u",
+      "name": "Nguồn",
+      "code": "PSU",
+      "nextUnit": 1,
+      "attrs": [
+        {
+          "id": "my1z277nmbj5ne5m",
+          "name": "Hãng sản xuất",
+          "values": [
+            {
+              "id": "my1z277nahqcr934",
+              "name": "Cooler Master"
+            },
+            {
+              "id": "my1z277nt7nl97q5",
+              "name": "Corsair"
+            },
+            {
+              "id": "my1z277ni7bq40la",
+              "name": "FSP"
+            },
+            {
+              "id": "my1z277n4bcr5cjb",
+              "name": "Antec"
+            },
+            {
+              "id": "my1z277nmqga04me",
+              "name": "Seasonic"
+            },
+            {
+              "id": "my1z277n7k92o0ec",
+              "name": "Gigabyte"
+            },
+            {
+              "id": "my1z277nmo5wg9dd",
+              "name": "Thermaltake"
+            }
+          ]
+        },
+        {
+          "id": "my1z277nf1zpn829",
+          "name": "Công suất",
+          "values": [
+            {
+              "id": "my1z277nbl03v3ya",
+              "name": "250 W"
+            },
+            {
+              "id": "my1z277nnesmnu3x",
+              "name": "300 W"
+            },
+            {
+              "id": "my1z277n0lcpllk9",
+              "name": "350 W"
+            },
+            {
+              "id": "my1z277nczw7xmez",
+              "name": "400 W"
+            },
+            {
+              "id": "my1z277n1h8lvw2t",
+              "name": "450 W"
+            },
+            {
+              "id": "my1z277nw7jh9w0f",
+              "name": "500 W"
+            },
+            {
+              "id": "my1z277nh348uoyo",
+              "name": "550 W"
+            },
+            {
+              "id": "my1z277n75b9uw6k",
+              "name": "600 W"
+            },
+            {
+              "id": "my1z277npcpkqfcv",
+              "name": "650 W"
+            },
+            {
+              "id": "my1z277n3z2g1phf",
+              "name": "750 W"
+            },
+            {
+              "id": "my1z277ntgyij0yh",
+              "name": "850 W"
+            },
+            {
+              "id": "my1z277n8t94btnc",
+              "name": "1000 W"
+            }
+          ]
+        },
+        {
+          "id": "my1z277nbh3kzkrb",
+          "name": "Chuẩn nguồn",
+          "values": [
+            {
+              "id": "my1z277nm445hrzw",
+              "name": "ATX"
+            },
+            {
+              "id": "my1z277ndlpicsxh",
+              "name": "SFX"
+            },
+            {
+              "id": "my1z277nuf6bofra",
+              "name": "TFX"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "my1z277nd82vohc0",
+      "name": "Vỏ Case",
+      "code": "CASE",
+      "nextUnit": 1,
+      "attrs": [
+        {
+          "id": "my1z277njocam39h",
+          "name": "Hãng sản xuất",
+          "values": [
+            {
+              "id": "my1z277nc7n4jg78",
+              "name": "Cooler Master"
+            },
+            {
+              "id": "my1z277n68jymjnq",
+              "name": "Corsair"
+            },
+            {
+              "id": "my1z277nbeg1sljp",
+              "name": "Xigmatek"
+            },
+            {
+              "id": "my1z277ni2h2h6ey",
+              "name": "VSP"
+            },
+            {
+              "id": "my1z277n7q8ij7dn",
+              "name": "SAMA"
+            },
+            {
+              "id": "my1z277n2qs3x3uz",
+              "name": "DeepCool"
+            },
+            {
+              "id": "my1z277nuuzzdlvg",
+              "name": "Khác"
+            }
+          ]
+        },
+        {
+          "id": "my1z277n058ft4lv",
+          "name": "Kiểu vỏ",
+          "values": [
+            {
+              "id": "my1z277nsx6dqj5a",
+              "name": "Mini Tower"
+            },
+            {
+              "id": "my1z277nia6oclcb",
+              "name": "Mid Tower"
+            },
+            {
+              "id": "my1z277nrxeaq3ap",
+              "name": "Full Tower"
+            },
+            {
+              "id": "my1z277nerbvalkw",
+              "name": "SFF"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "my1z277n421n7vi6",
+      "name": "Màn hình",
+      "code": "MH",
+      "nextUnit": 1,
+      "attrs": [
+        {
+          "id": "my1z277nn0sqn9vi",
+          "name": "Hãng sản xuất",
+          "values": [
+            {
+              "id": "my1z277n0w85g8gh",
+              "name": "Dell"
+            },
+            {
+              "id": "my1z277n81y054sz",
+              "name": "HP"
+            },
+            {
+              "id": "my1z277ncg9niz9f",
+              "name": "LG"
+            },
+            {
+              "id": "my1z277no7vdlm3u",
+              "name": "Samsung"
+            },
+            {
+              "id": "my1z277n3h7m7jsy",
+              "name": "ASUS"
+            },
+            {
+              "id": "my1z277nyc7u9jpe",
+              "name": "AOC"
+            },
+            {
+              "id": "my1z277ngbq57r30",
+              "name": "Acer"
+            },
+            {
+              "id": "my1z277nelzv8tco",
+              "name": "ViewSonic"
+            },
+            {
+              "id": "my1z277ntijqb3m4",
+              "name": "Lenovo"
+            }
+          ]
+        },
+        {
+          "id": "my1z277nzsookcac",
+          "name": "Kích thước",
+          "values": [
+            {
+              "id": "my1z277nb8c8play",
+              "name": "17 inch"
+            },
+            {
+              "id": "my1z277nfe7nhae3",
+              "name": "19 inch"
+            },
+            {
+              "id": "my1z277nbyeb0mr0",
+              "name": "20 inch"
+            },
+            {
+              "id": "my1z277ngcra2a96",
+              "name": "21.5 inch"
+            },
+            {
+              "id": "my1z277ny3clm84l",
+              "name": "22 inch"
+            },
+            {
+              "id": "my1z277ney8ic8ro",
+              "name": "23.8 inch"
+            },
+            {
+              "id": "my1z277nu0bfla9p",
+              "name": "24 inch"
+            },
+            {
+              "id": "my1z277nossm1a21",
+              "name": "27 inch"
+            },
+            {
+              "id": "my1z277nmmbfgrf7",
+              "name": "32 inch"
+            }
+          ]
+        },
+        {
+          "id": "my1z277nv1svokzi",
+          "name": "Độ phân giải",
+          "values": [
+            {
+              "id": "my1z277nz8qq9fl9",
+              "name": "1366 × 768"
+            },
+            {
+              "id": "my1z277ne470p0eb",
+              "name": "1440 × 900"
+            },
+            {
+              "id": "my1z277nnag6tygp",
+              "name": "1600 × 900"
+            },
+            {
+              "id": "my1z277nwzekp3qu",
+              "name": "1920 × 1080"
+            },
+            {
+              "id": "my1z277nnk7ruckx",
+              "name": "2560 × 1440"
+            },
+            {
+              "id": "my1z277nyebnfrfk",
+              "name": "3840 × 2160"
+            }
+          ]
+        },
+        {
+          "id": "my1z277nlb4nad7i",
+          "name": "Tần số quét",
+          "values": [
+            {
+              "id": "my1z277numdpq6uo",
+              "name": "60 Hz"
+            },
+            {
+              "id": "my1z277ndcrvrw78",
+              "name": "75 Hz"
+            },
+            {
+              "id": "my1z277n89cfl3rd",
+              "name": "100 Hz"
+            },
+            {
+              "id": "my1z277nugcxq6dt",
+              "name": "120 Hz"
+            },
+            {
+              "id": "my1z277njwye2x8a",
+              "name": "144 Hz"
+            },
+            {
+              "id": "my1z277notnhnmx7",
+              "name": "165 Hz"
+            },
+            {
+              "id": "my1z277nwd9zhnfc",
+              "name": "180 Hz"
+            },
+            {
+              "id": "my1z277nil5zwjy4",
+              "name": "200 Hz"
+            },
+            {
+              "id": "my1z277nalrjgvzr",
+              "name": "240 Hz"
+            },
+            {
+              "id": "my1z277n6rmeb4ca",
+              "name": "280 Hz"
+            },
+            {
+              "id": "my1z277n6fjkis3h",
+              "name": "360 Hz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "my1z277nmmfifaan",
+      "name": "Chuột",
+      "code": "MOUSE",
+      "nextUnit": 1,
+      "attrs": [
+        {
+          "id": "my1z277nuwbqzj2l",
+          "name": "Hãng sản xuất",
+          "values": [
+            {
+              "id": "my1z277na24ndr1g",
+              "name": "Logitech"
+            },
+            {
+              "id": "my1z277ne8lh9sgz",
+              "name": "Dell"
+            },
+            {
+              "id": "my1z277nwjsp04la",
+              "name": "HP"
+            },
+            {
+              "id": "my1z277newk8aii8",
+              "name": "Genius"
+            },
+            {
+              "id": "my1z277ne9x1zq7r",
+              "name": "Rapoo"
+            },
+            {
+              "id": "my1z277nvuivajji",
+              "name": "Microsoft"
+            },
+            {
+              "id": "my1z277n3b79jxd8",
+              "name": "Fuhlen"
+            },
+            {
+              "id": "my1z277nvu0dkom7",
+              "name": "Khác"
+            }
+          ]
+        },
+        {
+          "id": "my1z277nbnyfzrcm",
+          "name": "Kiểu kết nối",
+          "values": [
+            {
+              "id": "my1z277n668jkl89",
+              "name": "Có dây USB"
+            },
+            {
+              "id": "my1z277n37kf7r1d",
+              "name": "Không dây 2.4 GHz"
+            },
+            {
+              "id": "my1z277npxwwms6u",
+              "name": "Bluetooth"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "my1z277n48nf2kpe",
+      "name": "Bàn phím",
+      "code": "KB",
+      "nextUnit": 1,
+      "attrs": [
+        {
+          "id": "my1z277n2o5s0cxi",
+          "name": "Hãng sản xuất",
+          "values": [
+            {
+              "id": "my1z277ny1lzirt3",
+              "name": "Logitech"
+            },
+            {
+              "id": "my1z277n90idvehk",
+              "name": "Dell"
+            },
+            {
+              "id": "my1z277nn1m22ytr",
+              "name": "HP"
+            },
+            {
+              "id": "my1z277ne6ixr7qz",
+              "name": "Genius"
+            },
+            {
+              "id": "my1z277n5iwepoj0",
+              "name": "Rapoo"
+            },
+            {
+              "id": "my1z277n4mkk5qma",
+              "name": "Microsoft"
+            },
+            {
+              "id": "my1z277nhgkzwx7d",
+              "name": "Fuhlen"
+            },
+            {
+              "id": "my1z277no3hwu7nv",
+              "name": "Khác"
+            }
+          ]
+        },
+        {
+          "id": "my1z277nezkkussp",
+          "name": "Kiểu kết nối",
+          "values": [
+            {
+              "id": "my1z277nxquh7mm8",
+              "name": "Có dây USB"
+            },
+            {
+              "id": "my1z277n1jteasqy",
+              "name": "Có dây PS/2"
+            },
+            {
+              "id": "my1z277nwvh6j6bn",
+              "name": "Không dây 2.4 GHz"
+            },
+            {
+              "id": "my1z277nt6cqd8ax",
+              "name": "Bluetooth"
+            }
+          ]
+        },
+        {
+          "id": "my1z277ndwcdmbui",
+          "name": "Loại bàn phím",
+          "values": [
+            {
+              "id": "my1z277njfbjuj3j",
+              "name": "Bàn phím màng"
+            },
+            {
+              "id": "my1z277nkgt2ph0a",
+              "name": "Bàn phím cơ"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "stock": [],
+  "locations": [
+    {
+      "id": "my1z277n0fs332y0",
+      "name": "Giá 01 - Tầng 01",
+      "code": "VT-001"
+    },
+    {
+      "id": "my1z277n971k9efr",
+      "name": "Giá 01 - Tầng 02",
+      "code": "VT-002"
+    },
+    {
+      "id": "my1z277naaw55ita",
+      "name": "Giá 01 - Tầng 03",
+      "code": "VT-003"
+    },
+    {
+      "id": "my1z277nzqokdend",
+      "name": "Giá 02 - Tầng 01",
+      "code": "VT-004"
+    },
+    {
+      "id": "my1z277nsb6n9pjt",
+      "name": "Giá 02 - Tầng 02",
+      "code": "VT-005"
+    },
+    {
+      "id": "my1z277nky6cbtpo",
+      "name": "Giá 02 - Tầng 03",
+      "code": "VT-006"
+    }
+  ],
+  "sampleCatalogVersion": 2,
+  "nextLocation": 7,
+  "cpuSchemaVersion": 1,
+  "boardSchemaVersion": 1,
+  "vgaSchemaVersion": 1,
+  "monitorSchemaVersion": 1
+}

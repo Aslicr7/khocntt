@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kho vật tư CNTT</title>
+<style>
+:root{--blue:#234e78;--blue-dark:#183c60;--text:#202c3a;--muted:#697789;--line:#e0e5eb;--bg:#f5f7fa;--white:#fff;--danger:#b23b3b;--radius:12px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;white-space:nowrap}button:disabled{opacity:.5;cursor:not-allowed}
+button{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:9px 14px;font-weight:550}
+button:hover{background:#f0f4f8}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button.primary:hover{background:var(--blue-dark)}
+button.ghost{border:0;background:transparent;color:var(--muted);padding:5px 8px}button.ghost:hover{background:#edf2f7;color:var(--blue)}
+button.danger{color:var(--danger)}button.small{font-size:13px;padding:6px 10px}button.link{border:0;background:transparent;color:var(--blue);padding:5px 2px}
+input,select{color:var(--text);border:1px solid #cfd7e1;border-radius:7px;background:white;min-width:0;padding:10px 12px;width:100%}
+input:focus,select:focus{outline:2px solid #87add3;outline-offset:1px}label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}.muted{color:var(--muted)}.smalltext{font-size:13px}.hidden{display:none!important}
+.top{background:var(--blue-dark);color:white;height:60px;padding:0 30px;display:flex;align-items:center;gap:24px}.logo{font-size:18px;font-weight:700;white-space:nowrap}.nav{align-self:stretch;display:flex;gap:8px}.nav button{background:transparent;border:0;border-radius:0;color:#c5d5e6;font-weight:500;padding:0 16px}.nav button.active{color:white;border-bottom:3px solid #a8c9ea;background:#ffffff0b}
+.user{margin-left:auto;display:flex;align-items:center;gap:14px}.user button{font-size:13px;background:#ffffff12;color:#fff;border-color:#ffffff38;padding:6px 10px}.user .username{font-weight:600;white-space:nowrap}
+main{max-width:1280px;margin:0 auto;padding:30px 30px 50px}.heading{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0 0 22px}.heading h1{font-size:25px;font-weight:680;margin:0;letter-spacing:-.4px}.heading p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:255px minmax(0,1fr);gap:20px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}.panel-head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:650}.panel-head .small{font-size:13px}
+.category{width:100%;border:none;background:white;border-radius:0;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:14px 18px;font-weight:550;white-space:normal;border-bottom:1px solid #f0f2f5}.category:last-child{border-bottom:0}.category:hover{background:#f6f8fb}.category.active{background:#ebf2fa;color:var(--blue);box-shadow:inset 3px 0 var(--blue);font-weight:700}.category span:first-child{overflow-wrap:anywhere}.count{color:#7b8897;font-size:12px;font-weight:500}
+.blank{padding:52px 25px;text-align:center;color:var(--muted)}.blank strong{display:block;font-size:17px;color:var(--text);margin-bottom:7px}.blank p{margin:0 0 18px}.side-empty{padding:20px;color:var(--muted);font-size:14px}
+.detail-title{padding:21px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center}.detail-title h2{font-size:21px;margin:0;overflow-wrap:anywhere}.actions{display:flex;gap:7px;flex-wrap:wrap}
+.section-label{display:flex;justify-content:space-between;align-items:center;padding:17px 22px 11px;gap:10px}.section-label strong{font-size:14px}.attribute-list{padding:0 22px 22px}.attribute{border:1px solid var(--line);border-radius:8px;margin-bottom:10px;overflow:hidden}.attribute:last-child{margin:0}
+.attribute-head{display:flex;justify-content:space-between;gap:9px;align-items:center;background:#fafbfc;padding:11px 12px}.attribute-head .attr-toggle{border:0;background:transparent;padding:0;flex:1;display:flex;align-items:center;gap:8px;text-align:left;min-width:0}.attribute-head .attr-toggle span:first-child{color:#65768a;font-size:14px}.attr-name{overflow-wrap:anywhere;white-space:normal;font-weight:650}.attribute-body{padding:10px 13px 14px;border-top:1px solid var(--line)}
+.value-row{display:flex;align-items:center;gap:9px;min-height:39px;padding:4px 0 4px 5px;border-bottom:1px solid #f1f3f5}.value-row:last-of-type{border:0}.value-row span:first-child{flex:1;overflow-wrap:anywhere}.value-row .bullet{width:7px;height:7px;border-radius:50%;background:#9cacc0;flex:0 0 7px}.value-row .value{flex:1}.inline-form{display:flex;gap:8px;margin-top:12px}.inline-form input{padding:8px 11px}.inline-form button{padding:8px 12px}.filter-heading{font-weight:650;padding:16px 18px 7px;color:var(--text)}
+.filter-group{border-top:1px solid var(--line);padding:12px 16px}.filter-group summary{cursor:pointer;font-weight:600;overflow-wrap:anywhere}.check{display:flex;align-items:center;gap:8px;font-weight:400;margin:10px 0;font-size:14px;cursor:pointer}.check input{width:16px;height:16px;accent-color:var(--blue);padding:0}.check .count{margin-left:auto}.stock-tools{display:flex;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);align-items:center;flex-wrap:wrap}.stock-tools input{max-width:360px;flex:1;min-width:150px}.stock-total{font-size:14px;color:var(--muted)}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}th{font-size:12px;font-weight:650;color:#68778a;background:#f8fafc;padding:12px 18px;white-space:nowrap;border-bottom:1px solid var(--line)}td{padding:14px 18px;border-bottom:1px solid #edf0f3;vertical-align:middle}tr:last-child td{border-bottom:0}.stockname{font-weight:650;display:block;overflow-wrap:anywhere}.specs{color:var(--muted);font-size:13px;margin-top:3px;line-height:1.5}.qty{font-weight:700;font-size:17px;color:var(--blue);white-space:nowrap}.location{min-width:105px}
+.overlay{position:fixed;inset:0;background:#15273966;display:flex;align-items:center;justify-content:center;padding:15px;z-index:10}.modal{max-width:480px;width:100%;background:white;border-radius:13px;box-shadow:0 15px 70px #10253b33;max-height:95vh;display:flex;flex-direction:column;overflow:hidden}.modal-head{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h2{font-size:19px;margin:0}.modal-body{padding:20px 22px;overflow:auto}.field{margin-bottom:15px}.field:last-child{margin:0}.modal-foot{border-top:1px solid var(--line);padding:15px 22px;display:flex;justify-content:flex-end;gap:8px}.err{color:var(--danger);font-size:13px;margin-top:10px;min-height:0}.err:empty{display:none}.toast{position:fixed;right:22px;bottom:22px;z-index:20;color:white;background:#254f3d;box-shadow:0 5px 20px #0002;border-radius:8px;padding:12px 18px;max-width:calc(100% - 44px)}.toast.error{background:#a33636}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:22px}.login-card{width:min(100%,405px);background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 12px 45px #20344909;padding:32px}.login-card h1{font-size:25px;letter-spacing:-.5px;margin:0 0 4px}.login-card .field{margin:18px 0}.login-card .primary{width:100%;margin-top:4px}.login-card .note{border-top:1px solid var(--line);margin-top:22px;padding-top:15px;color:var(--muted);font-size:13px}.login-card .note b{color:#414d5d}
+@media(max-width:750px){.top{height:auto;min-height:59px;flex-wrap:wrap;padding:12px 16px;gap:10px}.logo{font-size:16px}.nav{order:3;width:100%;height:38px}.nav button{padding:4px 12px}.user{gap:7px}.user .username{font-size:13px}main{padding:20px 14px}.layout{grid-template-columns:1fr;gap:14px}.heading h1{font-size:22px}.heading p{font-size:13px}.heading{align-items:flex-start}.panel-head{padding:13px 15px}.category{padding:11px 15px}.detail-title{padding:15px}.attribute-list{padding:0 13px 15px}.section-label{padding:14px}.filter-group{padding:10px 15px}.stock-tools{padding:12px}.modal-body{padding:18px}.login-card{padding:25px}.attribute-head{gap:4px}.attribute-head button.small{padding:5px 7px}.value-row button.small{padding:5px 8px}}
+.viewtabs{display:flex;gap:4px;width:fit-content;border:1px solid var(--line);border-radius:9px;background:#eaf0f6;padding:4px;margin:0 0 16px}.viewtabs button{border:0;background:transparent;color:var(--muted);font-size:14px;padding:8px 14px;font-weight:600}.viewtabs button.active{color:var(--blue);background:#fff;box-shadow:0 1px 4px #183c6018}.locationlink{text-align:left;white-space:normal;overflow-wrap:anywhere;font-weight:500}
+@media(max-width:750px){.nav{overflow-x:auto}.nav button{flex-shrink:0}}
+.modal.excel-modal{max-width:1120px;width:100%}.excel-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.excel-summary{background:#f4f7fa;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:11px 12px;border-radius:7px;font-size:14px;margin:12px 0}.excel-ok{color:#187548;font-weight:600}.excel-bad{color:#b63333;font-weight:600}.excel-table{border:1px solid var(--line);border-radius:8px}.excel-table td{padding:7px;vertical-align:top;min-width:126px}.excel-table th{padding:10px 8px}.excel-table td:first-child,.excel-table td:last-child,.excel-table td:nth-last-child(2){white-space:nowrap;min-width:36px}.excel-table input{width:100%;min-width:110px;padding:7px;font-size:13px}.excel-table .invalid-cell{background:#fff0ef}.excel-table .invalid-cell input{border-color:#c85b59}.cellerror{font-size:11px;color:#b63333;margin-top:4px;line-height:1.3}.cellerror:empty{display:none}@media(max-width:750px){.heading .actions{justify-content:flex-end;gap:5px}.heading .actions button{padding:7px 10px;font-size:13px}.excel-modal .modal-body{padding:11px}}
+/* Responsive mobile layout: preserves the same data model and desktop interface. */
+.catalog-mobile,.mobile-filter-toggle{display:none}
+@media (max-width:750px){
+ html,body{width:100%;max-width:100%;overflow-x:hidden}
+ body{font-size:15px}
+ .top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;padding:10px max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));gap:8px;min-height:58px}
+ .logo{font-size:17px;line-height:1.25}
+ .user{gap:8px;max-width:50%}.user .username{overflow:hidden;text-overflow:ellipsis;min-width:0}
+ .user button{min-height:36px;padding:7px 9px;font-size:12px}
+ .nav.admin-nav{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;height:auto;overflow:hidden;margin:0 -2px}
+ .nav.admin-nav button{min-height:44px;white-space:normal;font-size:13px;padding:8px 3px;line-height:1.25}
+ .nav.user-nav{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;height:auto}.nav.user-nav button{min-height:44px;padding:8px 6px;font-size:14px}
+ main{padding:18px 13px calc(24px + env(safe-area-inset-bottom));max-width:100%}
+ .heading{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px;align-items:center}
+ .heading>div:first-child{min-width:0;flex:1 1 100%}.heading h1{font-size:23px;line-height:1.25}
+ .heading p{font-size:13px;line-height:1.5;margin-top:5px}
+ .heading>.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%}
+ .heading>.actions button,.heading>button{min-height:44px;font-size:15px}
+ .heading>button{width:100%}.heading .actions button{font-size:14px;padding:11px}
+ button,.small,.heading .actions button{min-height:44px}
+ button.ghost.small{min-height:38px;min-width:40px}
+ input,select{font-size:16px;min-height:44px}
+ .layout{grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
+ .layout>*,.panel{min-width:0;max-width:100%}
+ .catalog-desktop{display:none}.catalog-mobile{display:block}
+ .catalog-select{padding:12px 14px}.catalog-mobile .panel-head .small{min-height:38px}
+ .detail-title h2{font-size:20px}.detail-title{gap:8px}
+ .section-label{padding:12px 13px;gap:6px}.section-label .small{white-space:normal;line-height:1.25;min-height:40px;font-size:12px;padding:8px}
+ .attribute-head{padding:10px;gap:4px}.attribute-head .attr-toggle{min-height:44px;line-height:1.4}
+ .attribute-head .attr-toggle .count{white-space:nowrap}
+ .attribute-body{padding:10px}.value-row .value{min-width:0;overflow-wrap:anywhere}.inline-form{gap:6px}
+ .inline-form input{font-size:16px;padding:8px 9px}.inline-form button{padding:8px 9px}
+ .viewtabs{width:100%;display:grid;grid-template-columns:1fr 1fr;margin-bottom:10px;gap:4px;padding:4px;border-radius:10px}
+ .viewtabs button{min-height:44px;padding:8px 5px;font-size:14px}
+ .mobile-filter-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-bottom:12px;padding:10px 14px;text-align:left;border-radius:9px;color:var(--blue);background:#fff;white-space:normal}
+ .mobile-filter-toggle span:first-child{min-width:0;overflow-wrap:anywhere}
+ .stock-sidebar{display:none}.stock-sidebar.is-open{display:block}
+ .stock-tools{display:block;padding:12px 13px}.stock-tools input{width:100%;max-width:none;min-width:0}.stock-total{display:block;font-size:13px;margin-top:8px}
+ .check{min-height:37px;margin:4px 0}.check input{width:20px;height:20px;min-height:0;flex:none}
+ .category{min-height:46px}.filter-group{padding:12px 15px}
+ .blank{padding:34px 15px}.blank strong{font-size:16px}
+ .mobile-stock,.mobile-locations{overflow:visible}
+ .mobile-stock table,.mobile-stock tbody,.mobile-locations table,.mobile-locations tbody{display:block;width:100%}
+ .mobile-stock thead,.mobile-locations thead,.excel-table thead{display:none}
+ .mobile-stock tr,.mobile-locations tr{display:grid;gap:8px 10px;grid-template-columns:minmax(0,1fr) minmax(80px,auto);padding:15px 13px;border-bottom:1px solid var(--line)}
+ .mobile-stock tr:last-child,.mobile-locations tr:last-child{border-bottom:0}
+ .mobile-stock td,.mobile-locations td{padding:0;border:0;min-width:0;overflow-wrap:anywhere}
+ .mobile-stock tr{grid-template-areas:"name qty" "location action"}
+ .mobile-stock td:nth-child(1){grid-area:name}.mobile-stock td:nth-child(2){grid-area:location;display:flex;flex-direction:column;align-items:flex-start}
+ .mobile-stock td:nth-child(2)::before{content:"Vị trí";color:var(--muted);font-size:11px;font-weight:600}
+ .mobile-stock td:nth-child(3){grid-area:qty;text-align:right}.mobile-stock td:nth-child(3)::before{content:"Số lượng"}.mobile-locations td:nth-child(2)::before{content:"Tồn kho"}.mobile-stock td:nth-child(3)::before,.mobile-locations td:nth-child(2)::before{display:block;font-size:11px;color:var(--muted);font-weight:600}
+ .mobile-stock td:nth-child(4){grid-area:action;text-align:right;align-self:end}.mobile-stock td:nth-child(4) button{min-height:42px;padding:9px 10px}
+ .mobile-stock .locationlink{font-size:14px;min-height:34px;line-height:1.35;padding:3px 1px}
+ .mobile-stock .stockname,.mobile-locations .stockname{font-size:16px}.mobile-stock .specs{font-size:13px}
+ .mobile-stock .qty,.mobile-locations .qty{font-size:21px;line-height:1.2;white-space:normal}
+ .mobile-locations td:nth-child(2){text-align:right}.mobile-locations td:nth-child(3){grid-column:1/-1}.mobile-locations td:nth-child(3) .actions{justify-content:flex-end}
+ .login-wrap{min-height:100svh;padding:18px}.login-card{padding:25px;width:min(100%,405px)}.login-card h1{font-size:24px}.login-card input,.login-card .primary{min-height:48px}
+ .overlay{padding:0;align-items:flex-end;justify-content:center;background:#15273988}
+ .modal,.modal.excel-modal{width:100%;max-width:100%;max-height:calc(100vh - 20px);max-height:calc(100dvh - max(10px,env(safe-area-inset-top)));border-radius:16px 16px 0 0}
+ .modal-head{padding:14px 16px;flex-shrink:0}.modal-head h2{font-size:18px}.modal-head .ghost{min-height:38px;min-width:38px}
+ .modal-body,.excel-modal .modal-body{padding:14px 15px;min-height:0;overscroll-behavior:contain}
+ .modal-foot{padding:10px 15px calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1.7fr;flex-shrink:0;gap:9px}
+ .modal-foot button{white-space:normal;min-height:46px;padding:10px}
+ .toast{bottom:calc(12px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:none;font-size:14px}
+ body:has(.overlay){overflow:hidden}
+ .excel-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+ .excel-actions button{white-space:normal;min-width:0;font-size:13px;padding:8px}
+ .excel-actions button.primary{font-size:14px}.excel-summary{overflow-wrap:anywhere;display:grid;gap:4px}
+ .excel-table{overflow:visible;border:0;border-radius:0}.excel-table table,.excel-table tbody{display:block;width:100%}
+ .excel-table tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;padding:12px;margin:0 0 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+ .excel-table td,.excel-table td:first-child,.excel-table td:nth-last-child(2),.excel-table td:last-child{padding:0;border:0;min-width:0;white-space:normal}
+ .excel-table td.excel-line{grid-row:1;grid-column:1;font-size:15px;font-weight:700;color:var(--blue);padding:4px 2px}
+ .excel-line::before{content:"Dòng ";font-weight:500}.excel-table td.excel-result{grid-row:1;grid-column:2;text-align:right;padding:4px 2px}
+ .excel-table td[data-label]::before{content:attr(data-label);display:block;font-size:12px;color:var(--muted);font-weight:600;margin:0 0 5px;line-height:1.3;overflow-wrap:anywhere}
+ .excel-table td[data-key="cat"],.excel-table td[data-key="loc"]{grid-column:1/-1}
+ .excel-table td:last-child{grid-column:1/-1;text-align:right}.excel-table td:last-child button{min-height:40px}
+ .excel-table input{font-size:16px;min-width:0;width:100%;padding:8px;min-height:44px}
+ .excel-table td.invalid-cell{background:transparent}.excel-table .invalid-cell input{background:#fff0ef;border-color:#c85b59}
+ .cellerror{font-size:12px;overflow-wrap:anywhere}
+}
+@media(max-width:360px){
+ .logo{font-size:15px}.user{gap:5px}.user .username{font-size:12px}.user button{font-size:11px}
+ .nav.admin-nav button{font-size:12px}.heading h1{font-size:21px}.heading .actions button{font-size:13px}
+ .attribute-head .attr-toggle{font-size:14px}.attribute-head button.small{font-size:12px;padding:5px 4px;min-width:32px}
+ .excel-table tr{padding:10px;gap:8px}.excel-table input{padding:7px;font-size:16px}
+}
+.status-tabs{display:flex;gap:7px;margin:0 0 14px}.status-tabs button{background:white;color:var(--muted);padding:7px 15px;font-size:14px}.status-tabs button.active{background:#eaf2fa;color:var(--blue);border-color:#a8c4de}.unit-modal{max-width:660px}.unit-group{margin-bottom:12px}.unit-group>strong{font-size:18px}.unit-instruction{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;background:#edf4fb;border-radius:7px;padding:9px 12px;color:var(--blue);font-size:13px;margin-bottom:10px}.unit-list{display:grid;gap:9px}.unit-card{border:1px solid var(--line);border-radius:9px;padding:12px;background:#fff}.unit-select{display:flex;align-items:center;gap:11px;margin:0;cursor:pointer;min-width:0}.unit-select input{width:19px;height:19px;min-height:0;flex:none;accent-color:var(--blue)}.unit-select strong{font-size:16px;color:var(--blue)}.unit-meta{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;color:var(--muted);font-size:12px;padding-top:9px;overflow-wrap:anywhere}.unit-meta b{color:var(--text);font-weight:600}.unit-meta .wide{grid-column:1/-1}.unit-card:has(input:checked){background:#f0f6fc;border-color:#8db2d3}.issue-recipient{margin-top:16px}.readonly-modal .modal-foot button:first-child{display:none}.issued-stock .qty{color:#697789}
+@media(max-width:750px){.status-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.status-tabs button{min-height:43px}.mobile-stock.issued-stock td:nth-child(3)::before{content:"Đã xuất"}.unit-select{min-height:44px}.unit-select input{width:22px;height:22px}.unit-meta{font-size:12px}.readonly-modal .modal-foot{grid-template-columns:1fr}.mobile-stock td:nth-child(4) button{white-space:normal;max-width:120px}.unit-modal .modal-body{padding:13px}}
+@media(max-width:750px){.nav.admin-nav button{font-size:12px;padding:8px 2px}.history-table{overflow:visible}.history-table table,.history-table tbody{display:block;width:100%}.history-table thead{display:none}.history-table tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;border-bottom:1px solid var(--line);padding:14px 13px}.history-table td{padding:0;border:0;min-width:0;overflow-wrap:anywhere}.history-table td:first-child{grid-column:1/-1}.history-table td:nth-child(2){grid-column:1/-1}.history-table td[data-label]::before{content:attr(data-label);display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.history-table td:last-child{grid-column:1/-1;text-align:right}.history-table tr:last-child{border:0}}
+.catalog-desktop .category>span{display:flex;align-items:center;justify-content:space-between;width:100%;min-width:0;gap:10px;overflow-wrap:anywhere}.catalog-code{flex:none;color:var(--muted);font-size:11px;font-weight:600}.category-code-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:13px;margin-top:4px}.category-code-line strong{color:var(--blue);letter-spacing:.4px}.category-code-line .link{padding:3px 5px}.category-code-line .small{min-height:28px}
+.excel-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.excel-tabs button{display:flex;align-items:center;gap:8px;white-space:normal;text-align:left}.excel-tabs button.active{border-color:#9bbbd9;background:#edf4fb;color:var(--blue)}.excel-tabs button span{font-size:11px;border-radius:5px;background:white;padding:2px 6px;white-space:nowrap}.excel-sheet-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0;font-size:14px}.excel-sheet-title .muted{font-size:12px}.excel-test{margin:8px 0 12px;color:var(--muted);font-size:13px}.excel-test summary{cursor:pointer;width:fit-content}.excel-test .excel-actions{margin-top:8px}
+@media(max-width:750px){.excel-tabs{flex-wrap:nowrap;overflow:auto;padding-bottom:5px}.excel-tabs button{flex:none;min-height:42px}.excel-sheet-title{flex-wrap:wrap}.excel-tabs button span{font-size:11px}}
+.unit-note{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fa;border-radius:6px;padding:7px 9px;margin-bottom:5px;color:var(--text)}
+.unit-state{margin-left:auto;font-size:12px;white-space:nowrap;border-radius:5px;padding:4px 8px;background:#e7f3eb;color:#21643b;font-weight:600}.unit-state.issued{background:#eef1f5;color:#697789}.receipt-legacy{padding:12px 18px;margin:0;border-top:1px solid var(--line)}
+@media(max-width:750px){.receipt-table td:nth-child(2){grid-column:auto}.receipt-table td:last-child button{min-height:42px}.receipt-legacy{padding:12px 13px}}
+.stock-count{font-size:13px;font-weight:600;color:var(--muted);flex:none;font-variant-numeric:tabular-nums}.category.active .stock-count{color:var(--blue)}
+.account-state{font-size:12px;font-weight:600;color:#22714a;background:#e7f3eb;padding:5px 8px;border-radius:5px;white-space:nowrap}.account-state.locked{background:#fbeaea;color:#a33b3b}.account-actions{justify-content:flex-end}.accounts-table td{overflow-wrap:anywhere}
+@media(min-width:751px) and (max-width:1100px){.top{padding:0 15px;gap:12px}.nav{gap:2px}.nav button{padding:0 8px;font-size:13px}}
+@media(max-width:750px){.nav.admin-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.nav.admin-nav button{font-size:13px;padding:7px 3px}.accounts-table td:nth-child(2){grid-column:1/-1}.account-actions button{min-height:42px}}
+/* Kho vật tư: phân biệt danh mục, số thứ tự và bộ lọc thông số. */
+.stock-category-panel{--cat-tone:var(--blue);--cat-wash:#eaf2fb}
+.stock-category-panel .stock-side-heading{padding:14px 15px 12px;border-bottom:0}
+.stock-side-heading strong{display:block;font-size:16px;font-weight:700}
+.stock-side-heading p{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.4}
+.stock-category-panel .stock-all-wrap{padding:0 10px 10px;border-bottom:1px solid var(--line)}
+.stock-category-panel .stock-all{border:1px solid #ccd9e8;border-radius:8px;min-height:49px;padding:10px 12px;background:#eef4fa;color:var(--blue);font-weight:700;box-shadow:none}
+.stock-category-panel .stock-all.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.stock-category-panel .stock-all .stock-count{font-weight:700;color:inherit}
+.stock-category-panel .stock-all:not(.active):hover{background:#e0edf9}
+.stock-category-panel .stock-all.active:hover{background:var(--blue-dark)}
+.stock-category-panel .stock-list{padding:5px 9px 9px}
+.stock-category-panel .stock-category-row{padding:8px 7px;min-height:40px;border:1px solid transparent;border-radius:7px;gap:8px;margin:2px 0;box-shadow:none}
+.stock-category-panel .stock-category-row.active{background:var(--cat-wash);color:var(--cat-tone);border-color:var(--cat-tone);font-weight:700}
+.stock-category-panel .stock-category-row:not(.active):hover{background:#f5f7fa}
+.stock-category-row .stock-cat-name{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px}
+.stock-category-row .stock-count{flex:none;font-variant-numeric:tabular-nums;font-size:12px;color:#627184}
+.stock-category-row.active .stock-count{color:var(--cat-tone);font-weight:700}
+.stock-category-panel button:focus-visible,.stock-spec-panel summary:focus-visible{outline:2px solid #6d97c1;outline-offset:1px}
+.stock-main{display:grid;min-width:0;gap:12px;align-content:start}
+.stock-spec-panel{border:0;box-shadow:none;overflow:visible;min-width:0}
+.stock-spec-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px 8px}
+.stock-spec-title{margin:0;font-size:15px;font-weight:650}
+.stock-reset{background:transparent;color:var(--blue);border:0;padding:5px 0;font-size:13px;white-space:nowrap}
+.stock-reset:disabled{opacity:.55}
+.stock-spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;padding:0 14px 14px;align-items:start}
+.stock-spec-panel .filter-group{position:relative;min-width:0;border:0;padding:0}
+.stock-spec-panel summary{display:flex;gap:6px;align-items:center;min-height:35px;padding:6px 10px;font-size:13px;font-weight:500;list-style:none;background:white;border:1px solid var(--line);border-radius:7px}
+.stock-spec-panel summary::-webkit-details-marker{display:none}
+.stock-spec-panel summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);flex:none;margin:0 2px 3px 3px}
+.stock-spec-panel [open] summary::after{transform:rotate(225deg);margin-bottom:-3px}
+.stock-spec-panel summary:hover,.stock-spec-panel [open] summary,.stock-spec-panel summary:has(.spec-selected:not(:empty)){border-color:#82abd3;background:#eff6ff;color:var(--blue)}
+.spec-label{flex:1;min-width:0;overflow-wrap:anywhere}
+.spec-selected:not(:empty){background:var(--blue);color:white;border-radius:12px;padding:1px 5px;font-size:11px}
+.stock-spec-values{position:absolute;inset:calc(100% + 5px) 0 auto;z-index:8;background:white;border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px #18395620;padding:4px 10px;max-height:min(255px,45vh);overflow:auto}
+.stock-spec-values .check{margin:0;min-height:33px;padding:5px 0;border-bottom:1px solid #f0f3f6;line-height:1.3;overflow-wrap:anywhere}
+.stock-spec-values .check:last-child{border:0}
+.stock-spec-values .check input{flex:none}
+.stock-spec-values .check span:nth-child(2){flex:1;min-width:0}
+.stock-spec-values .check .count{flex:none;font-variant-numeric:tabular-nums}
+@media(max-width:750px){
+ .stock-category-panel .stock-category-row{min-height:46px;padding:8px 10px}
+ .stock-spec-header{padding:12px}
+ .stock-spec-panel .filter-group summary{min-height:44px}
+ .stock-spec-values .check{min-height:43px}
+ .stock-spec-grid{padding:0 12px 12px;gap:7px}
+ .stock-main{gap:10px}
+}
+@media(max-width:420px){.stock-spec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stock-spec-panel summary{padding:6px 8px}}
+</style>
+</head>
+<body><div id="app"></div><div id="overlay"></div><div id="notice" aria-live="polite"></div>
+<script>
+const enc=new TextEncoder(),dec=new TextDecoder(),xml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c])),xhead='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+function crc32(a){let c=0xffffffff;for(let v of a){c^=v;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0)}return (c^0xffffffff)>>>0}
+function zip(files){let parts=[],central=[],offset=0,size=0;for(let [name,str] of Object.entries(files)){let n=enc.encode(name),d=enc.encode(str),crc=crc32(d),local=new Uint8Array(30+n.length),v=new DataView(local.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x800,true);v.setUint32(14,crc,true);v.setUint32(18,d.length,true);v.setUint32(22,d.length,true);v.setUint16(26,n.length,true);local.set(n,30);parts.push(local,d);let c=new Uint8Array(46+n.length),q=new DataView(c.buffer);q.setUint32(0,0x02014b50,true);q.setUint16(4,20,true);q.setUint16(6,20,true);q.setUint16(8,0x800,true);q.setUint32(16,crc,true);q.setUint32(20,d.length,true);q.setUint32(24,d.length,true);q.setUint16(28,n.length,true);q.setUint32(42,offset,true);c.set(n,46);central.push(c);size+=c.length;offset+=local.length+d.length}let end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,central.length,true);v.setUint16(10,central.length,true);v.setUint32(12,size,true);v.setUint32(16,offset,true);return new Blob([...parts,...central,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function writeXlsx(filename,sheets){let ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rels='http://schemas.openxmlformats.org/package/2006/relationships',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',files={};files['[Content_Types].xml']=xhead+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map((s,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>';files['_rels/.rels']=xhead+'<Relationships xmlns="'+rels+'"><Relationship Id="rId1" Type="'+rel+'/officeDocument" Target="xl/workbook.xml"/></Relationships>';files['xl/workbook.xml']=xhead+'<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets>'+sheets.map((s,i)=>'<sheet name="'+xml(s.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"'+(s.hidden?' state="hidden"':'')+'/>').join('')+'</sheets>'+(sheets[0].definedNames||'')+'</workbook>';files['xl/_rels/workbook.xml.rels']=xhead+'<Relationships xmlns="'+rels+'">'+sheets.map((s,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rel+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'</Relationships>';sheets.forEach((s,i)=>{files['xl/worksheets/sheet'+(i+1)+'.xml']=xhead+'<worksheet xmlns="'+ns+'"><cols>'+(s.widths||Array.from({length:Math.max(...s.rows.map(r=>r.length))},()=>20)).map((w,j)=>'<col min="'+(j+1)+'" max="'+(j+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+s.rows.map((r,j)=>'<row r="'+(j+1)+'">'+r.map((value,k)=>'<c r="'+colName(k)+(j+1)+'" t="inlineStr"><is><t xml:space="preserve">'+xml(value)+'</t></is></c>').join('')+'</row>').join('')+'</sheetData>'+(s.validations||'')+'</worksheet>'});let blob=zip(files),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+async function unzip(buf){let a=new Uint8Array(buf),v=new DataView(buf),e=-1;for(let i=a.length-22;i>=Math.max(0,a.length-65557);i--)if(v.getUint32(i,true)===0x06054b50){e=i;break}if(e<0)throw Error('Không đọc được file Excel .xlsx.');let n=v.getUint16(e+10,true),p=v.getUint32(e+16,true),files={};if(n>500)throw Error('File Excel quá phức tạp.');for(let j=0;j<n;j++){if(v.getUint32(p,true)!==0x02014b50)throw Error('File Excel bị lỗi.');let method=v.getUint16(p+10,true),sz=v.getUint32(p+20,true),uncompressed=v.getUint32(p+24,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),off=v.getUint32(p+42,true),name=dec.decode(a.slice(p+46,p+46+nl));p+=46+nl+xl+cl;if(!name.endsWith('.xml')&&!name.endsWith('.rels'))continue;if(uncompressed>20*1024*1024)throw Error('File quá lớn.');let start=off+30+v.getUint16(off+26,true)+v.getUint16(off+28,true),raw=a.slice(start,start+sz);if(method===8){let stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));raw=new Uint8Array(await new Response(stream).arrayBuffer())}else if(method!==0)throw Error('Định dạng nén không hỗ trợ.');files[name]=dec.decode(raw)}return files}
+const doc=s=>new DOMParser().parseFromString(s||'','application/xml'), els=(node,n)=>Array.from(node.getElementsByTagNameNS('*',n));
+function colName(n){let s="";do{s=String.fromCharCode(65+n%26)+s;n=Math.floor(n/26)-1}while(n>=0);return s}
+async function readWorkbook(f){
+ if(f.size>10*1024*1024)throw Error("Chỉ nhận tệp dưới 10 MB.");
+ let files=await unzip(await f.arrayBuffer()),workbook=doc(files['xl/workbook.xml']),relationships=els(doc(files['xl/_rels/workbook.xml.rels']),'Relationship'),strings=files['xl/sharedStrings.xml']?els(doc(files['xl/sharedStrings.xml']),'si').map(si=>els(si,'t').map(t=>t.textContent).join('')):[];
+ let sheets=els(workbook,'sheet');if(!sheets.length)throw Error("Không tìm thấy bảng tính.");
+ return sheets.map(sh=>{
+  let name=sh.getAttribute('name'),hidden=['hidden','veryHidden'].includes(sh.getAttribute('state')),rid=sh.getAttribute('r:id')||sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id'),re=relationships.find(r=>r.getAttribute('Id')===rid);
+  if(name==="Danh mục chuẩn")return {name,hidden,rows:[]};
+  if(!re)throw Error("Không đọc được sheet "+name);
+  let t=re.getAttribute('Target'),path=t.startsWith('/')?t.slice(1):'xl/'+t;
+  if(!files[path])throw Error("Không đọc được sheet "+name);
+  let rows=els(doc(files[path]),'row').map(row=>{let values=[];for(let c of els(row,'c')){let a=(c.getAttribute('r')||'A1').match(/^[A-Z]+/)?.[0]||'A',k=0;for(let l of a)k=k*26+l.charCodeAt(0)-64;k--;if(k>16383)throw Error("Cột Excel không hợp lệ.");let t=c.getAttribute('t'),v=els(c,'v')[0]?.textContent||'';values[k]=t==='s'?strings[+v]||'':t==='inlineStr'?els(c,'t').map(el=>el.textContent).join(''):v}return {line:Number(row.getAttribute('r'))||0,values}});
+  return {name,hidden,rows}
+ })
+}
+</script>
+<script>
+"use strict";
+let data={categories:[],stock:[],locations:[]},current=null,page="catalog",selected=null,stockCat="",stockLoc="",viewMode="category",filters={},query="",openAttrs=new Set(),toastTimer,mobileFilterOpen=false,stockStatus="in";
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const trim=v=>String(v??"").trim().replace(/\s+/g," ");
+const norm=v=>trim(v).toLocaleLowerCase("vi");
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+const category=id=>data.categories.find(c=>c.id===id);
+if(!Array.isArray(data.locations))data.locations=[];
+const locationById=id=>data.locations.find(l=>l.id===id);
+const locationName=r=>locationById(r.locId)?.name||"Chưa xác định";
+const locTotal=id=>data.stock.filter(r=>r.locId===id&&r.qty>0).reduce((n,r)=>n+r.qty,0);
+const admin=()=>current&&account(current)?.active&&account(current)?.role==="admin";
+let version=0,busy=false,lastGood=null,refreshing=false
+async function api(action,body){
+ const res=await fetch('/api/'+action,body?{method:'POST',headers:{'Content-Type':'application/json','X-Actor':current||''},body:JSON.stringify({...body,version})}:{headers:{'X-Version':String(version)}})
+ const state=await res.json()
+ if(!res.ok)throw Object.assign(new Error(state.error),{status:res.status})
+ return state
+}
+function applyState(s){
+ data=s.data;version=s.version;lastGood=structuredClone(data)
+ if(!category(selected))selected=data.categories[0]?.id||null
+}
+function enter(s){
+ applyState(s);current=s.me;page=admin()?'catalog':'stock';render()
+}
+function exit(){
+ current=null;version=0;lastGood=null;selected=null;stockCat=stockLoc=query=historyQuery="";filters={};viewMode="category";mobileFilterOpen=false;openAttrs.clear();excelGroups=[];closeModal()
+ data={categories:[],locations:[],accounts:[],stock:[]};render()
+}
+async function logout(){
+ if(busy)return
+ try{await api('logout',{});exit()}catch{toast('Chưa đăng xuất được. Kiểm tra kết nối rồi thử lại.',true)}
+}
+async function login(e){
+ e.preventDefault();const btn=e.target.querySelector('button');btn.disabled=true
+ try{enter(await api('login',{username:norm($('loginName').value),password:$('loginPassword').value}))}
+ catch(err){$('loginError').textContent=err.message}finally{btn.disabled=false}
+}
+async function refresh(){
+ if(refreshing||busy||document.hidden||!current||$('modalForm'))return
+ const user=current,rev=version
+ refreshing=true
+ try{
+  const s=await api('state')
+  if(busy||current!==user||version!==rev||$('modalForm'))return
+  if(s.me!==current){exit();return}
+  if(s.data&&s.version>version){
+   const el=document.activeElement
+   if(el?.matches('input,textarea,select')&&page==='catalog')return
+   const pos=el?.selectionStart
+   applyState(s);render()
+   if(el?.id&&$(el.id)){const field=$(el.id);field.focus({preventScroll:true});if(pos!=null)field.setSelectionRange(pos,pos)}
+  }
+ }catch(err){if(err.status===401&&current===user)exit();else toast('Mất kết nối, số liệu có thể chưa mới nhất.',true)}
+ finally{refreshing=false}
+}
+async function write(action,body){
+ if(busy)return false
+ busy=true;document.body.inert=true
+ try{
+  const s=await api(action,body)
+  applyState(s);return true
+ }catch(err){
+  if(err.status===401)exit()
+  else{
+   data=structuredClone(lastGood)
+   if(err.status===409||!err.status){closeModal();version=0}
+   if(action==='catalog'||!$('modalForm'))render()
+  }
+  const msg=err.status?err.message:'Chưa rõ kết quả ghi. Kiểm tra lịch sử trước khi thử lại.'
+  if($('modalError'))$('modalError').textContent=msg
+  else toast(msg,true)
+  return false
+ }finally{busy=false;document.body.inert=false;if(!version&&current)refresh()}
+}
+function save(){return write('catalog',{categories:data.categories,locations:data.locations})}
+setInterval(refresh,3000)
+window.addEventListener('focus',refresh)
+
+function validUsername(u){return typeof u==="string"&&/^[a-z0-9][a-z0-9._-]{2,31}$/.test(u)}
+function account(u){return (data.accounts||[]).find(a=>a.username===u)}
+function actorLabel(u){if(!u)return "Chưa ghi nhận";let a=account(u);return a?a.name+" ("+u+")":u}
+function renderAccounts(){
+ if(!admin())return;
+ $("main").innerHTML='<div class="heading"><div><h1>Quản lý tài khoản</h1></div><button class="primary" onclick="addAccount()">+ Tạo tài khoản</button></div><section class="panel"><div class="tablewrap history-table accounts-table"><table><thead><tr><th>Họ và tên</th><th>Tên đăng nhập</th><th>Quyền</th><th>Trạng thái</th><th></th></tr></thead><tbody>'+data.accounts.map(a=>'<tr><td><span class="stockname">'+esc(a.name)+'</span></td><td data-label="Tên đăng nhập">'+esc(a.username)+'</td><td data-label="Quyền">'+(a.role==="admin"?"Quản trị":"Người dùng")+'</td><td data-label="Trạng thái"><span class="account-state '+(a.active?'':'locked')+'">'+(a.active?'Hoạt động':'Đã khóa')+'</span></td><td><div class="actions account-actions"><button class="small" onclick="resetAccountPassword(\''+a.username+'\')">Đặt mật khẩu</button>'+(a.role==="user"?'<button class="small '+(a.active?'danger':'')+'" onclick="toggleAccount(\''+a.username+'\')">'+(a.active?"Khóa":"Mở khóa")+'</button>':'')+'</div></td></tr>').join("")+'</tbody></table></div></section>'
+}
+function addAccount(){
+ if(!admin())return;
+ modal("Tạo tài khoản",'<div class="field"><label for="accountFullName">Họ và tên</label><input id="accountFullName" required maxlength="100" placeholder="Nguyễn Văn A"></div><div class="field"><label for="accountUsername">Tên đăng nhập</label><input id="accountUsername" required maxlength="32" autocomplete="off" placeholder="anva"></div><div class="field"><label for="accountPassword">Mật khẩu</label><input id="accountPassword" type="password" required minlength="10" maxlength="128" autocomplete="new-password"><p class="smalltext muted">Mật khẩu từ 10 ký tự.</p></div>',async()=>{
+  let form=$("modalForm"),name=trim($("accountFullName").value),username=norm($("accountUsername").value);
+  if(!name||name.length>100)throw Error("Nhập họ và tên, tối đa 100 ký tự.");
+  if(!validUsername(username))throw Error("Tên đăng nhập gồm 3–32 chữ không dấu, số, dấu chấm, gạch dưới hoặc gạch ngang.");
+  if(account(username))throw Error("Tên đăng nhập đã tồn tại.");
+let password=$("accountPassword").value;
+  if(!admin()||$("modalForm")!==form)return;
+  if(account(username))throw Error("Tên đăng nhập đã tồn tại.");
+if(await write("create",{username,name,password})){closeModal();renderAccounts();toast("Đã tạo tài khoản.")}
+ },"Tạo tài khoản")
+}
+function resetAccountPassword(username){
+ if(!admin()||!account(username))return;
+ modal("Đặt lại mật khẩu",'<div class="field"><strong>'+esc(actorLabel(username))+'</strong></div><div class="field"><label for="newAccountPassword">Mật khẩu mới</label><input id="newAccountPassword" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></div>',async()=>{
+let password=$("newAccountPassword").value;
+if(await write("password",{username,password})){closeModal();renderAccounts();toast("Đã đặt mật khẩu.")}
+ },"Lưu mật khẩu")
+}
+async function toggleAccount(username){
+ if(!admin())return;let a=account(username);if(!a||a.role!=="user")return;
+ if(!confirm((a.active?"Khóa":"Mở khóa")+" tài khoản "+username+"?"))return;
+if(await write("toggle",{username})){renderAccounts();toast("Đã cập nhật tài khoản.")}
+}
+function toast(msg,error=false){clearTimeout(toastTimer);$("notice").innerHTML='<div class="toast '+(error?'error':'')+'">'+esc(msg)+'</div>';toastTimer=setTimeout(()=>$("notice").innerHTML="",3100)}
+function go(p){mobileFilterOpen=false;stockStatus="in";if(p==="history"){historyMode="receive";historyQuery=""}if((p==="catalog"||p==="locations"||p==="accounts")&&!admin())return;page=p;render()}
+function render(){if(!current){$("app").innerHTML='<div class="login-wrap"><form class="login-card" onsubmit="login(event)"><h1>Kho vật tư CNTT</h1><div class="field"><label for="loginName">Tên đăng nhập</label><input id="loginName" autocomplete="username" required></div><div class="field"><label for="loginPassword">Mật khẩu</label><input id="loginPassword" type="password" autocomplete="current-password" required></div><div id="loginError" class="err"></div><button type="submit" class="primary">Đăng nhập</button></form></div>';return}
+$("app").innerHTML='<header class="top"><span class="logo">Kho vật tư CNTT</span><nav class="nav '+(admin()?"admin-nav":"user-nav")+'">'+(admin()?'<button class="'+(page==="catalog"?"active":"")+'" onclick="go(\'catalog\')">Danh mục</button><button class="'+(page==="locations"?"active":"")+'" onclick="go(\'locations\')">Vị trí kho</button><button class="'+(page==="accounts"?"active":"")+'" onclick="go(\'accounts\')">Tài khoản</button>':'')+'<button class="'+(page==="stock"?"active":"")+'" onclick="go(\'stock\')">Kho vật tư</button><button class="'+(page==="history"?"active":"")+'" onclick="go(\'history\')">Lịch sử</button></nav><div class="user"><span class="username" title="'+esc(actorLabel(current))+'">'+esc(current)+'</span><button onclick="logout()">Đăng xuất</button></div></header><main id="main"></main>';if(page==="catalog")renderCatalog();else if(page==="locations")renderLocations();else if(page==="accounts")renderAccounts();else if(page==="history")renderHistory();else renderStock()}
+function modal(title,body,onSave,label="Lưu"){ $("overlay").innerHTML='<div class="overlay" onclick="if(event.target===this)closeModal()"><form class="modal" id="modalForm" role="dialog" aria-modal="true"><div class="modal-head"><h2>'+esc(title)+'</h2><button type="button" class="ghost" aria-label="Đóng" onclick="closeModal()">✕</button></div><div class="modal-body">'+body+'<div id="modalError" class="err"></div></div><div class="modal-foot"><button type="button" onclick="closeModal()">Hủy</button><button class="primary" type="submit">'+esc(label)+'</button></div></form></div>'; $("modalForm").onsubmit=async e=>{e.preventDefault();let form=$("modalForm"),btn=form.querySelector('button[type="submit"]');if(btn.disabled)return;btn.disabled=true;try{await onSave()}catch(err){if($("modalForm")===form)$("modalError").textContent=err.message}finally{if($("modalForm")===form)btn.disabled=false}};setTimeout(()=>$("modalForm")?.querySelector("input,select")?.focus(),30)}
+function closeModal(){if($("excelUpload"))excelRequest++;$("overlay").innerHTML=""}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+function nameDialog(title,label,value,onSave){modal(title,'<div class="field"><label for="nm">'+esc(label)+'</label><input id="nm" value="'+esc(value)+'" required maxlength="100"></div>',()=>{let v=trim($("nm").value);if(!v)throw Error("Vui lòng nhập tên.");onSave(v);closeModal();render()})}
+function dup(list,name,id=null){return list.some(x=>x.id!==id&&norm(x.name)===norm(name))}
+function selectCategory(id){selected=id;openAttrs=new Set();renderCatalog()}
+function addCategory(){if(!admin())return;nameDialog("Thêm danh mục","Tên danh mục","",name=>{if(dup(data.categories,name))throw Error("Danh mục này đã tồn tại.");let c=makeCategory(data,name);data.categories.push(c);selected=c.id;openAttrs=new Set();save()})}
+function renameCategory(){let c=category(selected);if(!admin()||!c)return;nameDialog("Đổi tên danh mục","Tên danh mục",c.name,name=>{if(dup(data.categories,name,c.id))throw Error("Tên danh mục đã tồn tại.");c.name=name;save()})}
+function deleteCategory(){let c=category(selected);if(!admin()||!c)return;if(data.stock.some(r=>r.cat===c.id)){toast("Danh mục đã có vật tư, không thể xóa.",true);return}if(!confirm("Xóa danh mục "+c.name+" và các thuộc tính của danh mục?"))return;data.categories=data.categories.filter(x=>x.id!==c.id);selected=data.categories[0]?.id||null;save();renderCatalog()}
+function addAttr(){let c=category(selected);if(!admin()||!c)return;nameDialog("Thêm thuộc tính","Tên thuộc tính","",name=>{if(dup(c.attrs,name))throw Error("Thuộc tính đã tồn tại.");let a={id:uid(),name,values:[]};c.attrs.push(a);openAttrs.add(a.id);save()})}
+function attr(id){return category(selected)?.attrs.find(a=>a.id===id)}
+function renameAttr(id){let c=category(selected),a=attr(id);if(!admin()||!a)return;nameDialog("Đổi tên thuộc tính","Tên thuộc tính",a.name,name=>{if(dup(c.attrs,name,id))throw Error("Thuộc tính đã tồn tại.");a.name=name;save()})}
+function deleteAttr(id){let c=category(selected),a=attr(id);if(!admin()||!a)return;if(data.stock.some(r=>r.cat===c.id&&r.values[id])){toast("Thuộc tính đang được sử dụng, không thể xóa.",true);return}if(!confirm("Xóa thuộc tính "+a.name+"?"))return;c.attrs=c.attrs.filter(x=>x.id!==id);openAttrs.delete(id);save();renderCatalog()}
+function toggleAttr(id){if(openAttrs.has(id))openAttrs.delete(id);else openAttrs.add(id);renderCatalog()}
+function addValue(e,id){e.preventDefault();if(!admin())return;let a=attr(id),input=$("val-"+id),name=trim(input?.value);if(!a||!name)return;if(dup(a.values,name)){toast("Giá trị đã tồn tại.",true);input.focus();return}a.values.push({id:uid(),name});save();renderCatalog();$("val-"+id)?.focus()}
+function renameValue(aid,vid){let a=attr(aid),v=a?.values.find(x=>x.id===vid);if(!admin()||!v)return;nameDialog("Đổi tên giá trị","Giá trị",v.name,name=>{if(dup(a.values,name,vid))throw Error("Giá trị đã tồn tại.");v.name=name;save()})}
+function deleteValue(aid,vid){let c=category(selected),a=attr(aid),v=a?.values.find(x=>x.id===vid);if(!admin()||!v)return;if(data.stock.some(r=>r.cat===c.id&&r.values[aid]===vid)){toast("Giá trị đang được sử dụng, không thể xóa.",true);return}if(!confirm("Xóa giá trị "+v.name+"?"))return;a.values=a.values.filter(x=>x.id!==vid);save();renderCatalog()}
+function renderCatalog(){if(!admin())return;if(!category(selected))selected=data.categories[0]?.id||null;let c=category(selected);let side='<section class="panel catalog-desktop"><div class="panel-head">Danh mục <button class="primary small" onclick="addCategory()">+ Thêm</button></div>'+(data.categories.length?data.categories.map(d=>'<button class="category '+(selected===d.id?'active':'')+'" onclick="selectCategory(\''+d.id+'\')"><span>'+esc(d.name)+'<span class="catalog-code">'+esc(d.code)+'</span></span></button>').join(""):'<div class="side-empty">Chưa có danh mục.</div>')+'</section><section class="panel catalog-mobile"><div class="panel-head">Danh mục <button class="primary small" onclick="addCategory()">+ Thêm</button></div><div class="catalog-select"><select aria-label="Chọn danh mục quản lý" onchange="selectCategory(this.value)" '+(!data.categories.length?'disabled':'')+'>'+(!data.categories.length?'<option>Chưa có danh mục</option>':data.categories.map(d=>'<option value="'+esc(d.id)+'" '+(selected===d.id?'selected':'')+'>'+esc(d.name)+' · '+esc(d.code)+'</option>').join(""))+'</select></div></section>';
+let body=!c?'<section class="panel blank"><strong>Bắt đầu từ danh mục vật tư</strong><p>Thêm danh mục, ví dụ RAM, SSD hoặc Bộ vi xử lý.</p><button class="primary" onclick="addCategory()">+ Thêm danh mục</button></section>':'<section class="panel"><div class="detail-title"><div><h2>'+esc(c.name)+'</h2><div class="category-code-line">Mã danh mục: <strong>'+esc(c.code)+'</strong>'+(!data.stock.some(r=>r.cat===c.id&&(r.qty>0||r.units?.length))?'<button class="link small" onclick="editCategoryCode()">Sửa mã</button>':'')+'</div></div><div class="actions"><button class="small" onclick="renameCategory()">Đổi tên</button><button class="small danger" onclick="deleteCategory()">Xóa</button></div></div><div class="section-label"><strong>Thuộc tính ('+c.attrs.length+')</strong><button class="primary small" onclick="addAttr()">+ Thêm thuộc tính</button></div><div class="attribute-list">'+(c.attrs.length?c.attrs.map(a=>'<div class="attribute"><div class="attribute-head"><button class="attr-toggle" onclick="toggleAttr(\''+a.id+'\')" aria-expanded="'+openAttrs.has(a.id)+'"><span>'+(openAttrs.has(a.id)?'▾':'▸')+'</span><span class="attr-name">'+esc(a.name)+'</span><span class="count">('+a.values.length+')</span></button><button class="ghost small" onclick="renameAttr(\''+a.id+'\')">Sửa</button><button class="ghost danger small" onclick="deleteAttr(\''+a.id+'\')">Xóa</button></div>'+(openAttrs.has(a.id)?'<div class="attribute-body">'+(a.values.length?a.values.map(v=>'<div class="value-row"><span class="bullet"></span><span class="value">'+esc(v.name)+'</span><button class="ghost small" onclick="renameValue(\''+a.id+'\',\''+v.id+'\')">Sửa</button><button class="ghost danger small" onclick="deleteValue(\''+a.id+'\',\''+v.id+'\')">Xóa</button></div>').join(""):'<div class="muted smalltext">Chưa có giá trị.</div>')+'<form class="inline-form" onsubmit="addValue(event,\''+a.id+'\')"><input id="val-'+a.id+'" aria-label="Giá trị của '+esc(a.name)+'" placeholder="Nhập giá trị cần thêm" maxlength="100" required><button type="submit">+ Thêm</button></form></div>':'')+'</div>').join(""):'<div class="blank" style="padding:28px 6px"><p>Chưa có thuộc tính. Thêm các thuộc tính cần quản lý.</p></div>')+'</div></section>';
+$("main").innerHTML='<div class="heading"><div><h1>Quản lý danh mục</h1></div></div><div class="layout">'+side+body+'</div>'}
+function addLocation(){if(!admin())return;nameDialog("Thêm vị trí","Tên vị trí","",name=>{if(dup(data.locations,name))throw Error("Vị trí này đã tồn tại.");data.locations.push({id:uid(),name,code:nextLocCode(data)});save()})}
+function renameLocation(id){let l=locationById(id);if(!admin()||!l)return;nameDialog("Đổi tên vị trí","Tên vị trí",l.name,name=>{if(dup(data.locations,name,id))throw Error("Tên vị trí đã tồn tại.");l.name=name;save()})}
+function deleteLocation(id){let l=locationById(id);if(!admin()||!l)return;if(data.stock.some(r=>r.locId===id&&(r.qty>0||r.units?.length))){toast("Vị trí có vật tư hoặc lịch sử đã xuất, không thể xóa.",true);return}if(!confirm("Xóa vị trí "+l.name+"?"))return;data.locations=data.locations.filter(x=>x.id!==id);data.stock=data.stock.filter(r=>r.locId!==id||r.qty>0);save();renderLocations()}
+function renderLocations(){if(!admin())return;$("main").innerHTML='<div class="heading"><div><h1>Quản lý vị trí kho</h1></div><button class="primary" onclick="addLocation()">+ Thêm vị trí</button></div><section class="panel">'+(data.locations.length?'<div class="tablewrap mobile-locations"><table><thead><tr><th>Tên vị trí</th><th>Số lượng tồn</th><th></th></tr></thead><tbody>'+data.locations.map(l=>'<tr><td><span class="stockname">'+esc(l.name)+'</span><div class="specs">Mã vị trí: '+esc(locationCode(l.code))+'</div></td><td><span class="qty">'+locTotal(l.id)+'</span></td><td><div class="actions"><button class="small" onclick="renameLocation(\''+l.id+'\')">Đổi tên</button><button class="small danger" onclick="deleteLocation(\''+l.id+'\')">Xóa</button></div></td></tr>').join("")+'</tbody></table></div>':'<div class="blank"><strong>Chưa có vị trí kho</strong><p>Ví dụ: Giá 01 - Tầng 02, Tủ 02 - Ngăn 01.</p></div>')+'</section>'}
+const MAX_UNITS_PER_ROW=1000,MAX_UNITS_PER_BATCH=5000,MAX_NOTE_LEN=500;
+function validCatCode(v){return typeof v==="string"&&/^[A-Z][A-Z0-9]{0,11}$/.test(v)}
+function asciiName(v){return String(v??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toUpperCase()}
+function suggestCatCode(name,used){let words=asciiName(name).match(/[A-Z0-9]+/g)||[],base=words.length>1?words.map(w=>w[0]).join(""):words[0]||"VT";if(!/^[A-Z]/.test(base))base="VT"+base;base=base.slice(0,12);let code=base,n=2;while(used.has(code)){let tail=String(n++);code=base.slice(0,12-tail.length)+tail}return code}
+function makeCategory(d,name,preferred=""){let used=new Set(d.categories.map(c=>c.code).filter(validCatCode)),code=validCatCode(preferred)&&!used.has(preferred)?preferred:suggestCatCode(name,used);return {id:uid(),name,code,nextUnit:1,attrs:[]}}
+// Giữ mã gốc làm khóa cho các giao dịch cũ, chỉ rút gọn phần số khi hiển thị.
+function locationCode(code){return String(code).replace(/^VT-0+(?=\d{3,}$)/i,"VT-")}
+function deviceCode(code){return String(code).replace(/^([A-Z][A-Z0-9]*-)0+(?=\d{4,}$)/,"$1")}
+function searchCodes(u){return [deviceCode(u.code),u.code,u.legacyCode].filter(Boolean).join(" ")}
+function nextLocCode(d){let used=new Set(d.locations.map(l=>l.code));let max=d.locations.reduce((m,l)=>Math.max(m,Number(/^VT-(\d+)$/.exec(l.code)?.[1])||0),0),n=Math.max(1,max+1,Number.isSafeInteger(d.nextLocation)?d.nextLocation:1);while(used.has("VT-"+String(n).padStart(3,"0")))n++;d.nextLocation=n+1;return "VT-"+String(n).padStart(3,"0")}
+function editCategoryCode(){let c=category(selected);if(!admin()||!c)return;if(data.stock.some(r=>r.cat===c.id&&(r.qty>0||r.units?.length))){toast("Mã đã gắn với thiết bị, không thể đổi.",true);return}nameDialog("Đổi mã danh mục","Mã danh mục (chữ in hoa, chữ số)",c.code,raw=>{let code=asciiName(raw).trim();if(!validCatCode(code))throw Error("Mã gồm 1–12 chữ cái viết hoa hoặc chữ số, bắt đầu bằng chữ cái.");if(data.categories.some(x=>x.id!==c.id&&x.code===code))throw Error("Mã danh mục đã tồn tại.");c.code=code;c.nextUnit=1;save()})}
+function allUnits(d=data){return d.stock.flatMap(r=>Array.isArray(r.units)?r.units:[])}
+function activeUnits(r){return (r.units||[]).filter(u=>!u.issuedAt)}
+function issuedUnits(r){return (r.units||[]).filter(u=>!!u.issuedAt)}
+function readNote(raw){let note=trim(raw);if(note.length>MAX_NOTE_LEN)throw Error("Ghi chú tối đa "+MAX_NOTE_LEN+" ký tự.");return note}
+function fmtTime(s){if(!s)return "Chưa ghi nhận";let d=new Date(s);return Number.isNaN(+d)?"Chưa ghi nhận":d.toLocaleString("vi-VN",{dateStyle:"short",timeStyle:"short"})}
+function issuedCount(r){return issuedUnits(r).length}
+function showingUnits(r){return activeUnits(r)}
+function showingQty(r){return r.qty}
+let historyQuery="",historyMode="receive";
+function historyEntries(){return data.stock.flatMap(r=>issuedUnits(r).map(u=>({r,u,c:category(r.cat)}))).filter(x=>x.c).sort((a,b)=>String(b.u.issuedAt).localeCompare(String(a.u.issuedAt)))}
+function receiptHistoryEntries(){
+ let rows=[];
+ for(let r of data.stock){
+  let c=category(r.cat);if(!c)continue;let groups=new Map();
+  for(let u of r.units||[]){
+   if(!u.receivedAt&&!u.receivedBy)continue;
+   let k=JSON.stringify([u.receivedAt||"",u.receivedBy||""]);
+   if(!groups.has(k))groups.set(k,{r,c,at:u.receivedAt||"",by:u.receivedBy||"",key:u.code,units:[]});
+   groups.get(k).units.push(u)
+  }
+  rows.push(...groups.values())
+ }
+ return rows.sort((a,b)=>String(b.at).localeCompare(String(a.at))||b.key.localeCompare(a.key))
+}
+function setHistoryMode(mode){if(!["receive","issue"].includes(mode))return;historyMode=mode;historyQuery="";renderHistory()}
+function renderHistory(){
+ let isReceive=historyMode==="receive";
+ $("main").innerHTML='<div class="heading"><div><h1>Lịch sử nhập xuất</h1></div></div><div class="viewtabs" aria-label="Loại lịch sử"><button class="'+(isReceive?'active':'')+'" aria-pressed="'+isReceive+'" onclick="setHistoryMode(\'receive\')">Nhập kho</button><button class="'+(!isReceive?'active':'')+'" aria-pressed="'+(!isReceive)+'" onclick="setHistoryMode(\'issue\')">Xuất kho</button></div><section class="panel"><div class="stock-tools"><input aria-label="Tìm lịch sử '+(isReceive?'nhập':'xuất')+' kho" placeholder="'+(isReceive?'Tìm vật tư, mã, người nhập...':'Tìm mã, người xuất, người nhận...')+'" value="'+esc(historyQuery)+'" oninput="historyQuery=this.value;renderHistoryTable()"><span class="stock-total" id="historyTotal" hidden></span></div><div id="historyTable"></div></section>';renderHistoryTable()
+}
+function renderReceiptHistoryTable(){
+ let all=receiptHistoryEntries(),q=norm(historyQuery),rows=all.filter(({r,c,at,by,units})=>!q||norm([c.name,c.code,specs(r,c),locationName(r),by,actorLabel(by),fmtTime(at)].join(" ")).includes(q)||units.some(u=>norm([searchCodes(u),u.note].join(" ")).includes(q)));
+ $("historyTotal").textContent=rows.length+" dòng · "+rows.reduce((n,x)=>n+x.units.length,0)+" chiếc đã nhập";
+ $("historyTable").innerHTML=rows.length?'<div class="tablewrap history-table receipt-table"><table><thead><tr><th>Vật tư</th><th>Vị trí nhập</th><th>Số lượng nhập</th><th>Người nhập</th><th>Ngày nhập</th><th></th></tr></thead><tbody>'+rows.map(({r,c,at,by,key,units})=>'<tr><td><span class="stockname">'+esc(c.name)+'</span><div class="specs">'+esc(specs(r,c))+'</div></td><td data-label="Vị trí nhập">'+esc(locationName(r))+'</td><td data-label="Số lượng nhập"><span class="qty">'+units.length+'</span></td><td data-label="Người nhập">'+esc(actorLabel(by))+'</td><td data-label="Ngày nhập">'+esc(fmtTime(at))+'</td><td><button class="small" onclick="receiptDetail(\''+esc(key)+'\')">Chi tiết</button></td></tr>').join("")+'</tbody></table></div>':'<div class="blank"><strong>'+(all.length?"Không tìm thấy vật tư phù hợp":"Chưa có lịch sử nhập kho")+'</strong><p>'+(all.length?"Thử tìm theo tên vật tư, mã hoặc người nhập.":"Khi nhập kho, thông tin lần nhập sẽ được lưu tại đây.")+'</p></div>';
+ let unknown=allUnits().filter(u=>!u.receivedAt&&!u.receivedBy).length;if(unknown)$("historyTable").innerHTML+='<p class="receipt-legacy muted smalltext">'+unknown+' chiếc từ dữ liệu cũ chưa có thông tin lần nhập.</p>'
+}
+function renderHistoryTable(){
+ if(historyMode==="receive"){renderReceiptHistoryTable();return}
+ let rows=historyEntries().filter(({r,u,c})=>!historyQuery||norm([searchCodes(u),u.note,u.recipient,u.issuedBy,actorLabel(u.issuedBy),c.name,c.code,specs(r,c),locationName(r),fmtTime(u.issuedAt)].join(" ")).includes(norm(historyQuery)));
+ $("historyTotal").textContent=rows.length+" chiếc đã xuất";
+ $("historyTable").innerHTML=rows.length?'<div class="tablewrap history-table"><table><thead><tr><th>Mã thiết bị / Vật tư</th><th>Nơi nhận</th><th>Người xuất</th><th>Ngày xuất</th><th></th></tr></thead><tbody>'+rows.map(({r,u,c})=>'<tr><td><span class="stockname">'+esc(deviceCode(u.code))+' · '+esc(c.name)+'</span><div class="specs">'+esc(specs(r,c))+'</div></td><td data-label="Nơi nhận">'+esc(u.recipient)+'</td><td data-label="Người xuất">'+esc(actorLabel(u.issuedBy))+'</td><td data-label="Ngày xuất">'+esc(fmtTime(u.issuedAt))+'</td><td><button class="small" onclick="historyDetail(\''+u.code+'\')">Chi tiết</button></td></tr>').join("")+'</tbody></table></div>':'<div class="blank"><strong>'+(historyEntries().length?"Không tìm thấy vật tư phù hợp":"Chưa có vật tư đã xuất")+'</strong><p>Thiết bị xuất kho sẽ được lưu tại đây.</p></div>'
+}
+function receiptDetail(code){
+ let entry=receiptHistoryEntries().find(x=>x.key===code);if(!entry)return;
+ let {r,c,units,by,at}=entry,remaining=units.filter(u=>!u.issuedAt).length;
+ modal("Chi tiết lần nhập",'<div class="unit-group"><strong>'+esc(c.name)+'</strong><div class="specs">'+esc(specs(r,c))+'</div><p class="smalltext muted" style="margin:5px 0">'+esc(locationName(r))+' · '+esc(actorLabel(by))+' · '+esc(fmtTime(at))+'</p></div><div class="unit-instruction"><strong>Đã nhập '+units.length+' chiếc</strong><span>Còn kho '+remaining+' · Đã xuất '+(units.length-remaining)+'</span></div><div class="unit-list">'+units.map(u=>unitCard(u,false,true)).join("")+'</div>',closeModal,"Đóng");$("modalForm").classList.add("unit-modal","readonly-modal")
+}
+function historyDetail(code){
+ let row=historyEntries().find(x=>x.u.code===code);if(!row)return;let {r,u,c}=row;
+ modal("Chi tiết vật tư đã xuất",'<div class="unit-group"><strong>'+esc(c.name)+'</strong><div class="specs">'+esc(specs(r,c))+'</div><p class="smalltext muted" style="margin:5px 0">Xuất từ: '+esc(locationName(r))+'</p></div>'+unitCard(u,false),closeModal,"Đóng");$("modalForm").classList.add("unit-modal","readonly-modal")
+}
+let itemGroup=null,itemSelection=new Set(),itemView="in",unitQuery="";
+function unitCard(u,selectable,showStatus=false){return '<div class="unit-card '+(selectable&&itemSelection.has(u.code)?"selected":"")+'">'+(selectable?'<label class="unit-select"><input type="checkbox" aria-label="Chọn '+esc(deviceCode(u.code))+'" '+(itemSelection.has(u.code)?"checked":"")+' onchange="toggleUnit(\''+u.code+'\',this.checked)"><span><strong>'+esc(deviceCode(u.code))+'</strong></span></label>':'<div class="unit-select"><span><strong>'+esc(deviceCode(u.code))+'</strong></span>'+(showStatus?'<span class="unit-state '+(u.issuedAt?"issued":"")+'">'+(u.issuedAt?"Đã xuất":"Trong kho")+'</span>':'')+'</div>')+'<div class="unit-meta">'+(u.note?'<span class="wide unit-note"><b>Ghi chú:</b> '+esc(u.note)+'</span>':'')+(u.legacyCode?'<span class="wide"><b>Mã cũ:</b> '+esc(u.legacyCode)+'</span>':'')+'<span><b>Người nhập:</b> '+esc(actorLabel(u.receivedBy))+'</span><span><b>Ngày nhập:</b> '+esc(fmtTime(u.receivedAt))+'</span>'+(u.issuedAt?'<span><b>Người xuất:</b> '+esc(actorLabel(u.issuedBy))+'</span><span><b>Ngày xuất:</b> '+esc(fmtTime(u.issuedAt))+'</span><span class="wide"><b>Nơi nhận:</b> '+esc(u.recipient)+'</span>':u.legacy?'<span class="wide muted">Tồn kho chuyển từ phiên bản cũ.</span>':'')+'</div></div>'}
+function updateUnitSelection(){if($("selectedCount"))$("selectedCount").textContent="Đã chọn "+itemSelection.size+" chiếc";let btn=$("issueCommit");if(btn)btn.disabled=!itemSelection.size||!trim($("issueRecipient")?.value)}
+function toggleUnit(code,checked){if(checked)itemSelection.add(code);else itemSelection.delete(code);updateUnitSelection()}
+function drawUnitCards(){let r=data.stock.find(x=>x.id===itemGroup);if(!r||!$("unitCards"))return;let list=(itemView==="issued"?issuedUnits(r):activeUnits(r)).filter(u=>!unitQuery||norm(searchCodes(u)+" "+(u.note||"")+" "+u.recipient).includes(norm(unitQuery)));$("unitCards").innerHTML=list.length?list.map(u=>unitCard(u,itemView==="in")).join(""):'<div class="blank" style="padding:20px 8px"><p>Không có thiết bị phù hợp.</p></div>'}
+function detailUnits(id){let r=data.stock.find(x=>x.id===id),c=category(r?.cat);if(!r||!c)return;if(!Array.isArray(r.units)){toast("Nhóm tồn cũ quá lớn, chưa được tách mã từng chiếc.",true);return}
+ itemGroup=id;itemSelection=new Set();itemView="in";unitQuery="";let list=itemView==="issued"?issuedUnits(r):activeUnits(r),canIssue=itemView==="in";
+ modal(canIssue?"Xuất kho":"Chi tiết vật tư đã xuất",'<div class="unit-group"><strong>'+esc(c.name)+'</strong><div class="specs">'+esc(specs(r,c))+'</div><p class="smalltext muted" style="margin:5px 0">'+esc(locationName(r))+' · '+list.length+' chiếc</p></div><div class="field"><input id="unitSearch" aria-label="Tìm mã hoặc ghi chú" placeholder="Tìm mã hoặc ghi chú..." oninput="unitQuery=this.value;drawUnitCards()"></div>'+(canIssue?'<div class="unit-instruction"><strong id="selectedCount">Đã chọn 0 chiếc</strong></div>':'')+'<div id="unitCards" class="unit-list"></div>'+(canIssue?'<div class="field issue-recipient"><label for="issueRecipient">Người nhận / Nơi sử dụng</label><input id="issueRecipient" placeholder="Ví dụ: Nguyễn Văn An - Phòng Kỹ thuật" maxlength="150" required oninput="updateUnitSelection()"></div>':''),canIssue?()=>commitIssue(id):closeModal,canIssue?"Xác nhận xuất kho":"Đóng");
+ $("modalForm").classList.add("unit-modal");let b=$("modalForm").querySelector('button[type="submit"]');if(canIssue){b.id="issueCommit";b.disabled=true}else $("modalForm").classList.add("readonly-modal");drawUnitCards()
+}
+async function commitIssue(id){let r=data.stock.find(x=>x.id===id),recipient=trim($("issueRecipient")?.value);if(!r||!recipient)throw Error("Nhập người nhận hoặc nơi sử dụng.");let selected=activeUnits(r).filter(u=>itemSelection.has(u.code));if(!selected.length||selected.length!==itemSelection.size)throw Error("Hãy chọn thiết bị đang còn trong kho.");
+if(await write("issue",{id,recipient,codes:selected.map(u=>u.code)})){closeModal();renderStock();toast("Đã xuất "+selected.length+" chiếc.")}
+}
+function valueName(c,aid,vid){return c?.attrs.find(a=>a.id===aid)?.values.find(v=>v.id===vid)?.name||"Chưa cập nhật"}
+function specs(r,c){return [...c.attrs.map(a=>valueName(c,a.id,r.values[a.id])).filter(v=>v!=="Chưa cập nhật"),r.legacyInfo].filter(Boolean).join(" · ")}
+function selectStockCat(id){stockCat=id;stockLoc="";viewMode="category";filters={};query="";mobileFilterOpen=false;renderStock()}
+function selectStockLoc(id){stockLoc=id;stockCat="";viewMode="location";filters={};query="";mobileFilterOpen=false;renderStock()}
+function switchMode(mode){if(mode==="location")selectStockLoc("");else selectStockCat("")}
+function viewTabs(){return '<div class="viewtabs" aria-label="Cách xem kho"><button class="'+(viewMode==="category"?"active":"")+'" onclick="switchMode(\'category\')">Theo danh mục</button><button class="'+(viewMode==="location"?"active":"")+'" onclick="switchMode(\'location\')">Theo vị trí</button></div>'}
+function setFilter(aid,vid,on){let set=new Set(filters[aid]||[]);if(on)set.add(vid);else set.delete(vid);filters[aid]=[...set];syncFilterSelection();if($("mobileFilterText"))$("mobileFilterText").textContent=mobileFilterText();renderStockTable()}
+function isMatch(r){if(showingQty(r)<=0||stockCat&&r.cat!==stockCat||stockLoc&&r.locId!==stockLoc)return false;let c=category(r.cat);if(!c)return false;if(Object.entries(filters).some(([aid,vs])=>vs.length&&!vs.includes(r.values[aid])))return false;return !query||norm(c.name+" "+c.code+" "+specs(r,c)+" "+locationName(r)).includes(norm(query))||showingUnits(r).some(u=>norm(searchCodes(u)+" "+(u.note||"")+" "+u.recipient).includes(norm(query)))}
+function stockTotals(){let total=0,byCat=new Map(),byLoc=new Map();for(let r of data.stock){let n=showingQty(r);if(n<=0)continue;total+=n;byCat.set(r.cat,(byCat.get(r.cat)||0)+n);byLoc.set(r.locId,(byLoc.get(r.locId)||0)+n)}return {total,byCat,byLoc}}
+function stockCountLabel(n){return '<span class="count stock-count"> ('+n+')</span>'}
+function stockCategoryButton(d,i,qty){let active=stockCat===d.id;
+ return '<button class="category stock-category-row '+(active?'active':'')+'" aria-pressed="'+active+'" onclick="selectStockCat(\''+d.id+'\')"><span class="stock-cat-name"><span class="stock-cat-number">'+(i+1)+'.</span> '+esc(d.name)+'</span>'+stockCountLabel(qty)+'</button>'
+}
+function filterPanel(){let totals=stockTotals();if(viewMode==="location")return '<section class="panel"><div class="panel-head">Vị trí kho</div><button class="category '+(!stockLoc?'active':'')+'" onclick="selectStockLoc(\'\')"><span>Tất cả vị trí</span>'+stockCountLabel(totals.total)+'</button>'+data.locations.map(l=>'<button class="category '+(stockLoc===l.id?'active':'')+'" onclick="selectStockLoc(\''+l.id+'\')"><span>'+esc(l.name)+'</span>'+stockCountLabel(totals.byLoc.get(l.id)||0)+'</button>').join("")+(!data.locations.length?'<div class="side-empty">Admin chưa thêm vị trí.</div>':'')+'</section>';
+ return '<section class="panel stock-category-panel"><div class="stock-side-heading"><strong>Danh mục vật tư</strong></div><div class="stock-all-wrap"><button class="category stock-all '+(!stockCat?'active':'')+'" aria-pressed="'+(!stockCat)+'" onclick="selectStockCat(\'\')"><span>Tất cả vật tư</span>'+stockCountLabel(totals.total)+'</button></div><div class="stock-list">'+data.categories.map((d,i)=>stockCategoryButton(d,i,totals.byCat.get(d.id)||0)).join("")+(!data.categories.length?'<div class="side-empty">Admin chưa thêm danh mục.</div>':'')+'</div></section>'
+}
+function filterSelectionCount(){return Object.values(filters).reduce((n,v)=>n+v.length,0)}
+function syncFilterSelection(){let b=$("stockClearFilters");if(b)b.disabled=!filterSelectionCount();let c=category(stockCat);if(c)c.attrs.forEach((a,i)=>{let label=$("filterSelected-"+i);if(label){let n=(filters[a.id]||[]).length;label.textContent=n?String(n):""}})}
+function clearStockFilters(){filters={};let c=category(stockCat);if(c)c.attrs.forEach((a,i)=>{let group=$("stockFilterGroup-"+i);if(group)group.querySelectorAll('input[type="checkbox"]').forEach(el=>{el.checked=false})});syncFilterSelection();if($("mobileFilterText"))$("mobileFilterText").textContent=mobileFilterText();renderStockTable()}
+function closeStockDropdown(e){
+ const group=document.querySelector(".stock-spec-panel details[open]");
+ if(!group)return;
+ if(e.type==="keydown"){
+  if(e.key!=="Escape")return;
+  group.querySelector("summary").focus();
+ }else if(group.contains(e.target))return;
+ group.open=false;
+}
+document.addEventListener("click",closeStockDropdown);
+document.addEventListener("focusin",closeStockDropdown);
+document.addEventListener("keydown",closeStockDropdown);
+function stockAttributePanel(){let c=viewMode==="category"?category(stockCat):null;if(!c||!c.attrs.length)return '';
+ return '<section class="panel stock-spec-panel" aria-label="Lọc theo thuộc tính '+esc(c.name)+'"><div class="stock-spec-header"><div><h2 class="stock-spec-title">Lọc theo thuộc tính: '+esc(c.name)+'</h2></div><button id="stockClearFilters" class="stock-reset" onclick="clearStockFilters()" '+(filterSelectionCount()?'':'disabled')+'>Xóa bộ lọc</button></div><div class="stock-spec-grid">'+c.attrs.map((a,i)=>{let n=(filters[a.id]||[]).length;return '<details id="stockFilterGroup-'+i+'" class="filter-group" name="stockSpecs"><summary><span class="spec-label">'+esc(a.name)+'</span><span id="filterSelected-'+i+'" class="spec-selected">'+(n?n:'')+'</span></summary><div class="stock-spec-values">'+(a.values.length?a.values.map(v=>'<label class="check"><input type="checkbox" '+((filters[a.id]||[]).includes(v.id)?'checked':'')+' onchange="setFilter(\''+a.id+'\',\''+v.id+'\',this.checked)"><span>'+esc(v.name)+'</span><span class="count">('+data.stock.filter(r=>r.cat===c.id&&showingQty(r)>0&&r.values[a.id]===v.id).reduce((t,r)=>t+showingQty(r),0)+')</span></label>').join(""):'<p class="smalltext muted">Chưa có giá trị</p>')+'</div></details>'}).join("")+'</div></section>'
+}
+function mobileFilterText(){let name=viewMode==="location"?(locationById(stockLoc)?.name||"Tất cả vị trí"):(category(stockCat)?.name||"Tất cả danh mục");let n=Object.values(filters).reduce((t,a)=>t+a.length,0),totals=stockTotals(),count=viewMode==="location"?(stockLoc?totals.byLoc.get(stockLoc)||0:totals.total):(stockCat?totals.byCat.get(stockCat)||0:totals.total);return (viewMode==="location"?"Chọn vị trí · ":"Chọn danh mục · ")+name+" ("+count+" chiếc)"+(n?" · "+n+" giá trị lọc":"")}
+function toggleMobileFilter(){mobileFilterOpen=!mobileFilterOpen;let el=$("stockFilterPanel");if(el)el.classList.toggle("is-open",mobileFilterOpen);let b=$("mobileFilterToggle");if(b){b.setAttribute("aria-expanded",String(mobileFilterOpen));$("mobileFilterIcon").textContent=mobileFilterOpen?"▴":"▾"}}
+function renderStock(){stockStatus="in";if(stockCat&&!category(stockCat)){stockCat="";filters={}}if(stockLoc&&!locationById(stockLoc))stockLoc="";$("main").innerHTML='<div class="heading"><div><h1>Kho vật tư</h1></div><div class="actions"><button onclick="openExcel()">Nhập Excel</button><button class="primary" onclick="receive()">+ Nhập kho</button></div></div>'+viewTabs()+'<button id="mobileFilterToggle" class="mobile-filter-toggle" aria-expanded="'+mobileFilterOpen+'" aria-controls="stockFilterPanel" onclick="toggleMobileFilter()"><span id="mobileFilterText">'+esc(mobileFilterText())+'</span><span id="mobileFilterIcon">'+(mobileFilterOpen?"▴":"▾")+'</span></button><div class="layout stock-layout"><div id="stockFilterPanel" class="stock-sidebar '+(mobileFilterOpen?"is-open":"")+'">'+filterPanel()+'</div><div class="stock-main">'+stockAttributePanel()+'<section class="panel"><div class="stock-tools"><input placeholder="Tìm vật tư, mã, ghi chú..." aria-label="Tìm vật tư" value="'+esc(query)+'" oninput="query=this.value;renderStockTable()"><span class="stock-total" id="totalStock" hidden></span></div><div id="stockTable"></div></section></div></div>';renderStockTable()}
+function renderStockTable(){let rows=data.stock.filter(isMatch);if(viewMode==="location")rows.sort((a,b)=>locationName(a).localeCompare(locationName(b),"vi",{numeric:true})||category(a.cat).name.localeCompare(category(b.cat).name,"vi"));$("totalStock").textContent=rows.length+" dòng · "+rows.reduce((n,r)=>n+showingQty(r),0)+" chiếc";$("stockTable").innerHTML=rows.length?'<div class="tablewrap mobile-stock"><table><thead><tr><th>Vật tư</th><th>Vị trí</th><th>Số lượng</th><th></th></tr></thead><tbody>'+rows.map(r=>{let c=category(r.cat);return '<tr><td><span class="stockname">'+esc(c.name)+'</span><div class="specs">'+esc(specs(r,c)||"")+'</div></td><td class="location"><button class="link locationlink" onclick="selectStockLoc(\''+r.locId+'\')">'+esc(locationName(r))+'</button></td><td><span class="qty">'+showingQty(r)+'</span></td><td><button class="small" onclick="detailUnits(\''+r.id+'\')">Xuất kho</button></td></tr>'}).join("")+'</tbody></table></div>':'<div class="blank"><strong>'+(data.stock.some(r=>showingQty(r)>0)?'Không có vật tư phù hợp':'Kho chưa có vật tư')+'</strong><p>'+(!data.categories.length?'Admin cần thêm danh mục trước khi nhập kho.':!data.locations.length?'Admin cần thêm vị trí trước khi nhập kho.':data.stock.some(r=>showingQty(r)>0)?'Thử chọn danh mục khác, bỏ bớt bộ lọc hoặc đổi từ khóa.':'Chọn Nhập kho để cập nhật vật tư.')+'</p></div>'}
+const opts=(list,selected="")=>list.map(v=>'<option value="'+esc(v.id)+'" '+(v.id===selected?'selected':'')+'>'+esc(v.name)+'</option>').join("");
+function receive(){if(!data.categories.length){toast("Admin cần tạo danh mục trước khi nhập kho.",true);return}if(!data.locations.length){toast("Admin cần tạo vị trí kho trước khi nhập kho.",true);return}let id=stockCat||data.categories[0].id;
+modal("Nhập kho",'<div class="field"><label for="recvCat">Danh mục vật tư</label><select id="recvCat" onchange="drawReceiveAttrs(this.value)">'+opts(data.categories,id)+'</select></div><div id="recvAttrs"></div><div class="field"><label for="recvQty">Số lượng</label><input id="recvQty" type="number" min="1" max="1000" step="1" value="1" required></div><div class="field"><label for="recvNote">Ghi chú (nếu có)</label><input id="recvNote" maxlength="500"></div><div class="field"><label for="recvLoc">Vị trí trong kho</label><select id="recvLoc" required><option value="">Chọn vị trí</option>'+opts(data.locations,stockLoc)+'</select></div>',async()=>{
+let c=category($("recvCat").value);if(!c)throw Error("Chọn danh mục.");let values={};for(let a of c.attrs){let vid=$("recv-"+a.id)?.value;if(!a.values.some(v=>v.id===vid))throw Error("Chưa chọn "+a.name+".");values[a.id]=vid}
+let qty=Number($("recvQty").value),locId=$("recvLoc").value;if(!Number.isSafeInteger(qty)||qty<1||qty>MAX_UNITS_PER_ROW)throw Error("Số lượng phải là số nguyên dương, tối đa 1.000 chiếc.");if(!locationById(locId))throw Error("Chọn vị trí trong danh mục.");
+let note=readNote($("recvNote").value);if(!await write("receive",{rows:[{cat:c.id,values,locId,qty,note}]}))return;closeModal();stockStatus="in";if(viewMode==="location"){stockLoc=locId;stockCat=""}else{stockCat=c.id;stockLoc=""}filters={};query="";renderStock();toast("Đã nhập "+qty+" chiếc.")},"Nhập kho");drawReceiveAttrs(id)}
+function drawReceiveAttrs(id){let c=category(id);$("recvAttrs").innerHTML=c.attrs.map(a=>'<div class="field"><label for="recv-'+a.id+'">'+esc(a.name)+'</label><select id="recv-'+a.id+'" required><option value="">'+(a.values.length?'Chọn '+esc(a.name):'Admin chưa thêm giá trị')+'</option>'+opts(a.values)+'</select></div>').join("")}
+const EXCEL_REF="Danh mục chuẩn";
+let excelGroups=[],excelActive=0,excelName="",excelErrors=[],excelRequest=0;
+function excelSheetName(c){
+ let label=trim(c.name).replace(/[\\/:?*\[\]]/g," ").replace(/^'+|'+$/g,"").trim();
+ if(norm(label)===norm(c.code)&&norm(c.code)!=="history")return c.code;
+ let suffix=label.slice(0,31-c.code.length-3).replace(/[\uD800-\uDBFF]$/,"").replace(/'+$/,"").trim();
+ return c.code+" - "+(suffix||"Vat tu")
+}
+function getExcelCols(cat){
+ const reserved=new Set(["danh mục","số lượng","vị trí","ghi chú"]),used=new Set(reserved);
+ const attrs=cat.attrs.map(a=>{let label=a.name;while(used.has(norm(label)))label="Thuộc tính: "+label;used.add(norm(label));return {key:"attr:"+a.id,name:label,attrId:a.id}});
+ return [...attrs,{key:"qty",name:"Số lượng"},{key:"note",name:"Ghi chú"},{key:"loc",name:"Vị trí"}]
+}
+function valuesForCol(col,cat){
+ if(col.key==="loc")return data.locations.map(l=>l.name);
+ return cat.attrs.find(a=>a.id===col.attrId)?.values.map(v=>v.name)||[]
+}
+function makeExcelSample(cat,cols,invalid=false,i=0){
+ let cells=cols.map(c=>c.key==="qty"?String(i+2):c.key==="note"?(i===0?"Còn nguyên hộp":"Vật tư dự phòng"):c.key==="loc"?(data.locations[i%data.locations.length]?.name||""):valuesForCol(c,cat)[0]||"");
+ if(invalid){if(i===0){cells[cols.findIndex(c=>c.key==="qty")]="-2";let a=cols.findIndex(c=>c.attrId);if(a>=0)cells[a]="Giá trị sai"}else cells[cols.findIndex(c=>c.key==="loc")]="Vị trí không có"}
+ return cells
+}
+function downloadExcelTemplate(invalid=false){
+ if(!data.categories.length||!data.locations.length){toast("Admin cần thiết lập danh mục và vị trí trước.",true);return}
+ let ref=[["Danh mục / thuộc tính","Giá trị chuẩn"]],names=[],sheets=[],listIndex=0;
+ data.categories.forEach((cat,idx)=>{
+  const cols=getExcelCols(cat),validations=[];
+  cols.forEach((c,i)=>{
+   let letter=colName(i),list=valuesForCol(c,cat);
+   if(c.key==="qty"){validations.push('<dataValidation type="whole" operator="between" allowBlank="1" showErrorMessage="1" errorTitle="Số lượng không hợp lệ" error="Nhập số nguyên dương." sqref="'+letter+'2:'+letter+'1001"><formula1>1</formula1><formula2>1000</formula2></dataValidation>')}
+   else if(list.length){let nm="StockList_"+(++listIndex),start=ref.length+1;list.forEach(v=>ref.push([cat.code+" / "+c.name,v]));names.push('<definedName name="'+nm+'">\''+EXCEL_REF+'\'!$B$'+start+':$B$'+ref.length+'</definedName>');validations.push('<dataValidation type="list" allowBlank="1" showErrorMessage="1" errorTitle="Giá trị không hợp lệ" error="Chọn một giá trị trong danh sách." sqref="'+letter+'2:'+letter+'1001"><formula1>'+nm+'</formula1></dataValidation>')}
+  });
+  sheets.push({name:excelSheetName(cat),rows:[cols.map(c=>c.name),...(invalid&&idx<2?[makeExcelSample(cat,cols,true,idx)]:[])],widths:cols.map(c=>c.key==="loc"?27:c.key==="qty"?13:c.key==="note"?34:Math.max(19,Math.min(36,c.name.length+5))),validations:validations.length?'<dataValidations count="'+validations.length+'">'+validations.join("")+'</dataValidations>':""})
+ });
+ sheets[0].definedNames=names.length?'<definedNames>'+names.join("")+'</definedNames>':"";
+ sheets.push({name:EXCEL_REF,hidden:true,rows:ref,widths:[32,28]});
+ writeXlsx(invalid?"Du_lieu_thu_co_loi.xlsx":"Mau_nhap_kho_CNTT.xlsx",sheets)
+}
+function openExcel(){if(!data.categories.length||!data.locations.length){toast("Admin cần thiết lập danh mục và vị trí trước.",true);return}excelRequest++;excelGroups=[];excelActive=0;excelName="";showExcel()}
+function canReplaceExcel(){return !excelGroups.some(g=>g.rows.length)||confirm("Thay thế dữ liệu Excel đang kiểm tra?")}
+function sampleExcel(){if(!canReplaceExcel())return;excelRequest++;excelGroups=data.categories.slice(0,2).map((cat,i)=>{let cols=getExcelCols(cat);return {catId:cat.id,cols,rows:[{line:2,cells:makeExcelSample(cat,cols,true,i)}]}});excelActive=0;excelName="Dữ liệu thử có lỗi";showExcel()}
+function parseExcelRows(matrix,cols){
+ if(!matrix.length)return [];
+ const h=matrix[0].values||[],nonblank=matrix.slice(1).filter(r=>r.values.some(v=>trim(v)));
+ if(!nonblank.length&&!h.some(v=>trim(v)))return [];
+ const keys=new Map();
+ h.forEach((v,i)=>{if(!trim(v))return;let c=cols.find(x=>norm(x.name)===norm(v));if(!c)throw Error("Cột không có trong mẫu hiện tại: "+trim(v));if(keys.has(c.key))throw Error("Cột bị trùng: "+c.name);keys.set(c.key,i)});
+ for(let c of cols)if(c.key!=="note"&&!keys.has(c.key))throw Error("Thiếu cột "+c.name+". Hãy dùng mẫu mới nhất.");
+ if(!nonblank.length)return [];
+ const used=new Set(keys.values());
+ if(nonblank.length>1000)throw Error("Tối đa 1.000 dòng trong một lần nhập.");
+ return nonblank.map(r=>{if(r.values.some((v,i)=>trim(v)&&!used.has(i)))throw Error("Dòng "+r.line+" có dữ liệu ngoài các cột mẫu.");return {line:r.line,cells:cols.map(c=>keys.has(c.key)?trim(r.values[keys.get(c.key)]):"")}})
+}
+function parseExcelWorkbook(sheets){
+ let groups=[],seen=new Set(),total=0;
+ for(let sheet of sheets){
+  if(sheet.name===EXCEL_REF)continue;
+  let code=sheet.name.split(" - ")[0],cat=data.categories.find(c=>norm(c.code)===norm(code));
+  if(!cat){if(sheet.rows.some(r=>r.values.some(v=>trim(v))))throw Error('Sheet "'+sheet.name+'" không thuộc danh mục hiện tại. Hãy tải mẫu Excel mới.');continue}
+  if(seen.has(cat.id))throw Error('Có nhiều sheet cùng danh mục '+cat.name+'.');
+  seen.add(cat.id);let cols=getExcelCols(cat),rows;
+  try{rows=parseExcelRows(sheet.rows,cols)}catch(e){throw Error('Sheet "'+sheet.name+'": '+e.message)}
+  if(!rows.length)continue;
+  total+=rows.length;if(total>1000)throw Error("Tối đa 1.000 dòng trên toàn bộ file.");
+  groups.push({catId:cat.id,cols,rows})
+ }
+ if(!groups.length)throw Error("File chưa có dòng vật tư.");
+ return groups
+}
+async function uploadExcel(file){
+ if(!file)return;let input=$("excelUpload");if(!canReplaceExcel()){if(input)input.value="";return}
+ let request=++excelRequest;
+ try{const groups=parseExcelWorkbook(await readWorkbook(file));if(!current||request!==excelRequest||$("excelUpload")!==input)return;excelGroups=groups;excelActive=0;excelName=file.name;showExcel()}catch(e){if(request!==excelRequest||$("excelUpload")!==input)return;toast(e.message||"Không đọc được tệp Excel.",true);input.value=""}
+}
+function checkExcelRow(row,cols,cat){
+ let errors={},values={},read=k=>trim(row.cells[cols.findIndex(c=>c.key===k)]),loc=data.locations.find(l=>norm(l.name)===norm(read("loc")))||data.locations.find(l=>norm(locationCode(l.code))===norm(locationCode(read("loc")))),qty=Number(read("qty"));
+ if(!loc)errors.loc="Chọn vị trí đã có";
+ if(!read("qty")||!Number.isSafeInteger(qty)||qty<1||qty>MAX_UNITS_PER_ROW)errors.qty="Số nguyên dương, tối đa 1.000";
+ for(let col of cols.filter(c=>c.attrId)){let a=cat.attrs.find(a=>a.id===col.attrId),val=read(col.key);if(!a){errors[col.key]="Thuộc tính đã thay đổi, tải mẫu mới";continue}let found=a.values.find(v=>norm(v.name)===norm(val));if(!found)errors[col.key]=val?"Giá trị không có trong danh mục":"Chưa chọn "+a.name;else values[a.id]=found.id}
+ let note="";try{note=readNote(read("note"))}catch(e){errors.note=e.message}
+ return {errors,cat,loc,qty,values,note}
+}
+function validateExcelGroups(groups){
+ let total=0,checked=groups.map(g=>{let cat=category(g.catId);if(!cat)throw Error("Danh mục đã thay đổi. Hãy tải mẫu mới.");if(JSON.stringify(getExcelCols(cat))!==JSON.stringify(g.cols))throw Error("Thuộc tính đã thay đổi. Hãy tải mẫu mới.");return g.rows.map(row=>checkExcelRow(row,g.cols,cat))});
+ for(let r of checked.flat())if(!r.errors.qty)total+=r.qty;
+ if(total>MAX_UNITS_PER_BATCH)checked.flat().forEach(r=>r.errors.qty="Tối đa 5.000 chiếc mỗi lần nhập");
+ return checked
+}
+function excelBad(r){return Object.keys(r.errors).length>0}
+function excelStatus(res){return excelBad(res)?'<span class="excel-bad">Cần sửa</span>':'<span class="excel-ok">Hợp lệ</span>'}
+function excelSummary(){let all=excelErrors.flat(),bad=all.filter(excelBad).length;return '<strong>'+all.length+' dòng / '+excelGroups.length+' danh mục</strong> · <span class="excel-ok">'+(all.length-bad)+' hợp lệ</span> · <span class="'+(bad?'excel-bad':'excel-ok')+'">'+bad+' có lỗi</span>'}
+function excelTabText(i){let g=excelGroups[i],bad=excelErrors[i].filter(excelBad).length;return esc(category(g.catId).name)+' <span class="'+(bad?'excel-bad':'excel-ok')+'">'+(bad?bad+' lỗi':g.rows.length+' dòng')+'</span>'}
+function selectExcelGroup(i){if(!excelGroups[i])return;excelActive=i;showExcel()}
+function excelTable(g,errors){
+ let cols=g.cols,cat=category(g.catId);
+ return '<div class="excel-sheet-title"><strong>'+esc(cat.name)+'</strong><span class="muted">Sheet: '+esc(excelSheetName(cat))+'</span></div><div class="tablewrap excel-table"><table><thead><tr><th>Dòng</th>'+cols.map(c=>'<th>'+esc(c.name)+'</th>').join("")+'<th>Kết quả</th><th></th></tr></thead><tbody>'+g.rows.map((r,i)=>'<tr><td class="excel-line">'+esc(r.line)+'</td>'+cols.map((c,j)=>'<td data-label="'+esc(c.name)+'" data-key="'+esc(c.key)+'" id="excelCell-'+i+'-'+j+'" class="'+(errors[i].errors[c.key]?'invalid-cell':'')+'"><input aria-label="'+esc(c.name+' - dòng '+r.line)+'" '+(c.key==='qty'?'inputmode="numeric"':c.key==='note'?'':'list="excelList-'+j+'"')+' value="'+esc(r.cells[j])+'" oninput="editExcelCell('+i+','+j+',this.value)"><div class="cellerror">'+esc(errors[i].errors[c.key]||"")+'</div></td>').join("")+'<td class="excel-result" id="excelResult-'+i+'">'+excelStatus(errors[i])+'</td><td><button type="button" class="ghost small danger" onclick="removeExcelRow('+i+')">Bỏ</button></td></tr>').join("")+'</tbody></table></div>'+cols.map((c,j)=>c.key==="qty"||c.key==="note"?"":'<datalist id="excelList-'+j+'">'+valuesForCol(c,cat).map(v=>'<option value="'+esc(v)+'"></option>').join("")+'</datalist>').join("")
+}
+function showExcel(){
+ excelErrors=validateExcelGroups(excelGroups);
+ let body='<div class="excel-actions"><button type="button" onclick="downloadExcelTemplate(false)">Tải mẫu Excel</button><input type="file" id="excelUpload" accept=".xlsx" onchange="uploadExcel(this.files[0])" hidden><button type="button" class="primary" onclick="$(\'excelUpload\').click()">Tải file lên</button></div>';
+ if(excelGroups.length){body+='<div class="excel-summary"><span>'+esc(excelName)+'</span><span id="excelSummary">'+excelSummary()+'</span></div><div class="excel-tabs" aria-label="Danh mục trong Excel">'+excelGroups.map((g,i)=>'<button type="button" id="excelTab-'+i+'" class="'+(excelActive===i?'active':'')+'" aria-pressed="'+(excelActive===i)+'" onclick="selectExcelGroup('+i+')">'+excelTabText(i)+'</button>').join("")+'</div>'+excelTable(excelGroups[excelActive],excelErrors[excelActive])}
+ else body+='<div class="blank" style="padding:25px 10px"><strong>Chưa có dữ liệu Excel</strong><p>Chọn một file .xlsx để kiểm tra tất cả danh mục.</p></div>';
+ modal("Nhập kho từ Excel",body,commitExcel,"Xác nhận nhập tất cả");$("modalForm").classList.add("excel-modal");let b=$("modalForm").querySelector('button[type="submit"]');b.id="excelCommit";b.disabled=!excelGroups.length||excelErrors.flat().some(excelBad);
+}
+function editExcelCell(i,j,v){let g=excelGroups[excelActive];if(!g?.rows[i])return;g.rows[i].cells[j]=v;excelErrors=validateExcelGroups(excelGroups);
+ excelErrors[excelActive].forEach((result,n)=>{g.cols.forEach((c,k)=>{let cell=$("excelCell-"+n+"-"+k),msg=result.errors[c.key]||"";if(cell){cell.classList.toggle("invalid-cell",!!msg);cell.querySelector(".cellerror").textContent=msg}});$("excelResult-"+n).innerHTML=excelStatus(result)});
+ excelGroups.forEach((g,i)=>$("excelTab-"+i).innerHTML=excelTabText(i));$("excelSummary").innerHTML=excelSummary();$("excelCommit").disabled=excelErrors.flat().some(excelBad)
+}
+function removeExcelRow(i){let g=excelGroups[excelActive];if(!g)return;g.rows.splice(i,1);if(!g.rows.length){excelGroups.splice(excelActive,1);excelActive=Math.max(0,Math.min(excelActive,excelGroups.length-1))}showExcel()}
+async function commitExcel(){if(!current||!excelGroups.length)throw Error("Chưa có dữ liệu để nhập.");let checked=validateExcelGroups(excelGroups).flat();if(checked.some(excelBad))throw Error("Hãy sửa toàn bộ lỗi trước khi nhập kho.");
+let rows=checked.map(r=>({cat:r.cat.id,values:r.values,locId:r.loc.id,qty:r.qty,note:r.note}));if(!await write("receive",{rows}))return;excelRequest++;excelGroups=[];excelActive=0;excelName="";closeModal();stockStatus="in";stockCat="";stockLoc="";viewMode="category";filters={};query="";renderStock();toast("Đã nhập "+rows.reduce((s,r)=>s+r.qty,0)+" chiếc từ Excel.")
+}
+api("state").then(enter).catch(()=>render());
+</script>
+</body></html>
